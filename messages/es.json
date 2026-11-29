@@ -208,6 +208,9 @@
       "CLOSENESS": "Cercanía"
     },
     "phrasePlaceholder": "una frase, si te apetece",
+    "anywayQuestion": "¿Habría pasado sin Ryk?",
+    "anywayYes": "Sí, igual",
+    "anywayNo": "Probablemente no",
     "saveMemory": "Guardar en recuerdos",
     "savingMemory": "Guardando…",
     "completedKicker": "Historia vivida",

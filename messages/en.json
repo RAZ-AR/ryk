@@ -208,6 +208,9 @@
       "CLOSENESS": "Closeness"
     },
     "phrasePlaceholder": "one line, if you feel like it",
+    "anywayQuestion": "Would this have happened without Ryk?",
+    "anywayYes": "Yes, anyway",
+    "anywayNo": "Probably not",
     "saveMemory": "Save to memory",
     "savingMemory": "Saving…",
     "completedKicker": "Story lived",

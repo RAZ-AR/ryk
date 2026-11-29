@@ -24,6 +24,7 @@ export function CheckinView({ story }: { story: SelectedStory }) {
 
   const [done, setDone] = useState<boolean | null>(null);
   const [emotion, setEmotion] = useState<Emotion | null>(null);
+  const [anyway, setAnyway] = useState<boolean | null>(null);
   const [note, setNote] = useState("");
   const [saving, startSave] = useTransition();
   const [moving, startMove] = useTransition();
@@ -31,7 +32,7 @@ export function CheckinView({ story }: { story: SelectedStory }) {
   const save = () =>
     startSave(async () => {
       // Свежую неделю приносит ответ действия (revalidatePath).
-      await completeStory({ emotion, note: note || null });
+      await completeStory({ emotion, note: note || null, wouldHaveAnyway: anyway });
     });
 
   const move = () =>
@@ -66,6 +67,22 @@ export function CheckinView({ story }: { story: SelectedStory }) {
               {EMOTIONS.map((e) => (
                 <Chip key={e} tone="pink" selected={emotion === e} onClick={() => setEmotion(e)}>
                   {t(`emotion.${e}`)}
+                </Chip>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <SvcLabel tone="muted">{t("anywayQuestion")}</SvcLabel>
+            <div className={styles.chips} style={{ marginTop: 11 }}>
+              {([true, false] as const).map((v) => (
+                <Chip
+                  key={String(v)}
+                  tone="pink"
+                  selected={anyway === v}
+                  onClick={() => setAnyway(anyway === v ? null : v)}
+                >
+                  {t(v ? "anywayYes" : "anywayNo")}
                 </Chip>
               ))}
             </div>
