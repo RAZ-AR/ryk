@@ -5,6 +5,7 @@ import type { Locale, SocialMode } from "@/generated/prisma/enums";
 import { track } from "@/lib/analytics/track";
 import { canonicalCity } from "@/lib/cities";
 import { sanitizeJoyTraits } from "@/lib/engine/joyTraits";
+import { notificationsEnabled } from "@/lib/engine/nudgeDelivery";
 import { normalizeDisplayName } from "@/lib/user/displayName";
 import { clearSession, getSession } from "@/lib/auth/session";
 import { setLocaleCookie } from "@/lib/i18n/localeCookie";
@@ -60,18 +61,23 @@ export async function updateProfile(input: ProfileInput): Promise<ProfileResult>
 
   // Имя из Telegram нужно, чтобы не записать его же как «выбранное»:
   // тогда смена имени в Telegram перестала бы доходить до приложения.
+  // Прежние уведомления — чтобы mute rate (guardrail из 11-analytics) считал
+  // только переключение, а не каждое сохранение профиля.
   let displayName: string | null | undefined;
-  if (input.displayName !== undefined) {
-    try {
-      const tg = await prisma.user.findUnique({
-        where: { id: session.userId },
-        select: { firstName: true },
-      });
-      displayName = normalizeDisplayName(input.displayName, tg?.firstName);
-    } catch {
-      return { ok: false, reason: "db_error" };
+  let nudgesWereOn: boolean;
+  try {
+    const before = await prisma.user.findUnique({
+      where: { id: session.userId },
+      select: { firstName: true, notificationPreferences: true },
+    });
+    nudgesWereOn = notificationsEnabled(before?.notificationPreferences);
+    if (input.displayName !== undefined) {
+      displayName = normalizeDisplayName(input.displayName, before?.firstName);
     }
+  } catch {
+    return { ok: false, reason: "db_error" };
   }
+  const nudgesOn = input.nudges !== false;
 
   try {
     await prisma.user.update({
@@ -87,7 +93,7 @@ export async function updateProfile(input: ProfileInput): Promise<ProfileResult>
         noveltyRatio: Math.round(input.noveltyRatio),
         // Пишем всё поле целиком: других ключей в нём пока нет, и слияние
         // усложнило бы код ради несуществующей настройки.
-        notificationPreferences: { nudges: input.nudges !== false },
+        notificationPreferences: { nudges: nudgesOn },
         // Только известные черты: action — открытая точка входа.
         ...(input.joyTraits !== undefined && { joyTraits: sanitizeJoyTraits(input.joyTraits) }),
         ...(displayName !== undefined && { displayName }),
@@ -95,6 +101,10 @@ export async function updateProfile(input: ProfileInput): Promise<ProfileResult>
     });
   } catch {
     return { ok: false, reason: "db_error" };
+  }
+
+  if (nudgesOn !== nudgesWereOn) {
+    await track(session.userId, { name: "nudges_toggled", props: { enabled: nudgesOn } });
   }
 
   /*

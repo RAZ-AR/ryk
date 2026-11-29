@@ -21,6 +21,8 @@ export type CompleteInput = {
   emotion: Emotion | null;
   /** Одна фраза — необязательна. */
   note: string | null;
+  /** «Случилось бы без Ryk?» — критерий пилота (10-mvp-scope). Необязателен. */
+  wouldHaveAnyway?: boolean | null;
 };
 
 export type CompleteResult = { ok: true } | { ok: false; reason: string };
@@ -77,7 +79,12 @@ export async function completeStory(input: CompleteInput): Promise<CompleteResul
   // Два события: шаг воронки и факт сохранения воспоминания.
   await track(session.userId, {
     name: "story_completed",
-    props: { emotion, hasNote: note != null },
+    props: {
+      emotion,
+      hasNote: note != null,
+      // Только булево с клиента: action — открытая точка входа.
+      wouldHaveAnyway: typeof input.wouldHaveAnyway === "boolean" ? input.wouldHaveAnyway : null,
+    },
   });
   await track(session.userId, { name: "memory_saved", props: { deferred: false } });
 

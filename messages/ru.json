@@ -170,6 +170,9 @@
       "CLOSENESS": "Близость"
     },
     "phrasePlaceholder": "одна фраза, если хочется",
+    "anywayQuestion": "Это случилось бы без Ryk?",
+    "anywayYes": "Да, и так",
+    "anywayNo": "Вряд ли",
     "saveMemory": "Сохранить в память",
     "savingMemory": "Сохраняем…",
     "completedKicker": "История прожита",

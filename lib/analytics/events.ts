@@ -40,7 +40,10 @@ export type RykEvent =
       name: "commitment_confirmed";
       props: { daysAhead: number; hasCompanion: boolean; hasWitness: boolean };
     }
-  | { name: "story_completed"; props: { emotion: Emotion | null; hasNote: boolean } }
+  | {
+      name: "story_completed";
+      props: { emotion: Emotion | null; hasNote: boolean; wouldHaveAnyway: boolean | null };
+    }
   | { name: "memory_saved"; props: { deferred: boolean } }
   // ── Wishlist ─────────────────────────────────────────────────
   | { name: "wish_added"; props: { category: LifeCategory; source: "ai" | "heuristic" } }
@@ -60,6 +63,8 @@ export type RykEvent =
   | { name: "rescue_applied"; props: { barrier: BarrierType | null } }
   /** % недель, когда пользователь выбирает отдых — прямой guardrail из 11-analytics. */
   | { name: "week_deferred"; props: { stage: "plan" | "checkin" } }
+  /** Переключил подсказки бота — mute rate из guardrails 11-analytics. */
+  | { name: "nudges_toggled"; props: { enabled: boolean } }
   // ── Личный кабинет (владение данными, CLAUDE.md постулат №6) ─
   | { name: "account_deleted"; props: Record<string, never> }
   // ── Логистика подтверждённой истории ──────────────────────

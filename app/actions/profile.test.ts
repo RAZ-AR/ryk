@@ -211,6 +211,32 @@ describe("updateProfile", () => {
     expect(updateUser.mock.calls[0][0].data.notificationPreferences).toEqual({ nudges: false });
   });
 
+  it("mute rate: событие только при переключении, не при каждом сохранении", async () => {
+    const { track } = await import("@/lib/analytics/track");
+    const { updateProfile } = await import("./profile");
+    const input = {
+      city: null,
+      radiusKm: 25,
+      budgetMax: null,
+      socialMode: null,
+      locale: "RU" as const,
+      noveltyRatio: 40,
+      nudges: false,
+    };
+
+    findUniqueUser.mockResolvedValueOnce({ notificationPreferences: { nudges: true } } as never);
+    await updateProfile(input);
+    expect(track).toHaveBeenCalledWith("user-1", {
+      name: "nudges_toggled",
+      props: { enabled: false },
+    });
+
+    vi.mocked(track).mockClear();
+    findUniqueUser.mockResolvedValueOnce({ notificationPreferences: { nudges: false } } as never);
+    await updateProfile(input);
+    expect(track).not.toHaveBeenCalled();
+  });
+
   it("маленькие радости: только известные черты, без дублей", async () => {
     const { updateProfile } = await import("./profile");
     await updateProfile({
