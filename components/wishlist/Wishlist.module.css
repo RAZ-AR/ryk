@@ -185,6 +185,9 @@
 }
 
 .addBtn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-2);
   margin-top: var(--ryk-space-4);
 }
 

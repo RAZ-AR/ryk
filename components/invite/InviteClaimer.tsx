@@ -20,7 +20,8 @@ export function InviteClaimer({ onClaimed }: { onClaimed: () => void }) {
   useEffect(() => {
     if (done.current) return;
     const param = getStartParam();
-    if (!param) return;
+    // g_… — ссылка на «Давай устроим», её открывает AppShell.
+    if (!param || param.startsWith("g_")) return;
     done.current = true;
 
     void claimInvite(param).then((res) => {

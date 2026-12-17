@@ -37,10 +37,13 @@ const PAST = (
   <path d="M3 1.5 H13 V5.5 A1.5 1.5 0 0 0 13 8.5 V14.5 H3 V8.5 A1.5 1.5 0 0 0 3 5.5 Z" />
 );
 
+/* «Радио» — звуковые столбики. */
+const RADIO = <path d="M2 6v4M5 3.5v9M8 1.5v13M11 4.5v7M14 6.5v3" strokeLinecap="round" />;
+
 export function DockIcon({ section }: { section: DockSection }) {
   return (
     <svg className={styles.icon} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      {section === "now" ? NOW : section === "wish" ? WISH : PAST}
+      {section === "now" ? NOW : section === "wish" ? WISH : section === "radio" ? RADIO : PAST}
     </svg>
   );
 }

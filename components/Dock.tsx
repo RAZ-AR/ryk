@@ -2,7 +2,7 @@ import { DockIcon } from "./DockIcon";
 import styles from "./Dock.module.css";
 
 /**
- * Глобальная навигация (§7): Сейчас · Хочу · Было.
+ * Глобальная навигация (§7): Сейчас · Хочу · Радио · Было.
  *
  * Док перечисляет не экраны, а времена. Пять целей были списком мест, из
  * которых две вели в уже виденное: центральная кнопка — в дубль ленты с
@@ -17,12 +17,12 @@ import styles from "./Dock.module.css";
  * пролезали бы в английскую и испанскую версию — и заметить это, правя
  * только AppShell, было бы нечем.
  */
-export type DockSection = "now" | "wish" | "past";
+export type DockSection = "now" | "wish" | "radio" | "past";
 
 export type DockLabels = Record<DockSection, string>;
 
 /** Порядок — по времени: настоящее, будущее, прошлое. */
-const SECTIONS: readonly DockSection[] = ["now", "wish", "past"];
+const SECTIONS: readonly DockSection[] = ["now", "wish", "radio", "past"];
 
 type DockProps = {
   active: DockSection;

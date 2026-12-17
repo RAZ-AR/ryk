@@ -28,6 +28,9 @@ vi.mock("@/lib/prisma", () => ({
     wish: { deleteMany: deleteManyWish },
     invite: { deleteMany: deleteManyInvite },
     memory: { findMany: findManyMemory },
+    voiceReaction: { deleteMany: vi.fn() },
+    gathering: { deleteMany: vi.fn() },
+    gatheringItem: { updateMany: vi.fn() },
     $transaction,
   },
 }));

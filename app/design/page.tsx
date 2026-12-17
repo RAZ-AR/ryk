@@ -324,7 +324,7 @@ export default function DesignSystemPage() {
           <Dock
             active={section}
             onNavigate={setSection}
-            labels={{ now: "Сейчас", wish: "Хочу", past: "Было" }}
+            labels={{ now: "Сейчас", wish: "Хочу", radio: "Радио", past: "Было" }}
             ariaLabel="Основная навигация"
           />
         </div>

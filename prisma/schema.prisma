@@ -236,6 +236,10 @@ model User {
   sentInvites     Invite[] @relation("InviteInviter")
   receivedInvites Invite[] @relation("InviteRecipient")
   reactions       ExperienceReaction[]
+  voices          Voice[]
+  voiceReactions  VoiceReaction[]
+  gatherings      Gathering[]
+  takenItems      GatheringItem[]
 
   @@map("users")
 }
@@ -401,6 +405,7 @@ model WeeklyStory {
   memory        Memory?
   interventions Intervention[]
   invites       Invite[]
+  voices        Voice[]
 
   @@unique([userId, weekStart])
   @@index([userId, status])
@@ -491,4 +496,75 @@ model Intervention {
 
   @@index([userId, sentAt])
   @@map("interventions")
+}
+
+/// Голосовое до 15 секунд: INVITE — на открытке приглашения, STORY — в радио друзей.
+enum VoiceKind {
+  INVITE
+  STORY
+}
+
+model Voice {
+  id            String    @id @default(uuid())
+  userId        String
+  weeklyStoryId String
+  kind          VoiceKind
+
+  mime        String
+  data        Bytes
+  durationSec Int
+
+  createdAt DateTime @default(now())
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weeklyStory WeeklyStory     @relation(fields: [weeklyStoryId], references: [id], onDelete: Cascade)
+  reactions   VoiceReaction[]
+
+  /// Одно голосовое каждого вида на историю: перезапись заменяет прежнее.
+  @@unique([weeklyStoryId, kind])
+  @@index([userId])
+  @@map("voices")
+}
+
+model VoiceReaction {
+  id      String @id @default(uuid())
+  voiceId String
+  userId  String
+  emoji   String
+
+  voice Voice @relation(fields: [voiceId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([voiceId, userId, emoji])
+  @@map("voice_reactions")
+}
+
+/// «Давай устроим»: своё событие со списком «кто что несёт».
+model Gathering {
+  id      String  @id @default(uuid())
+  ownerId String
+  title   String
+  place   String?
+
+  createdAt DateTime @default(now())
+
+  owner User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items GatheringItem[]
+
+  @@index([ownerId])
+  @@map("gatherings")
+}
+
+model GatheringItem {
+  id          String  @id @default(uuid())
+  gatheringId String
+  label       String
+  position    Int
+  takenById   String?
+
+  gathering Gathering @relation(fields: [gatheringId], references: [id], onDelete: Cascade)
+  takenBy   User?     @relation(fields: [takenById], references: [id], onDelete: SetNull)
+
+  @@index([gatheringId])
+  @@map("gathering_items")
 }
