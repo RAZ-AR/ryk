@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { AppShell } from "@/components/AppShell";
+import { currentCity, displayCurrency } from "@/lib/money";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 import { TelegramBootstrap } from "@/components/TelegramBootstrap";
 import { getCurrentUser } from "@/lib/auth/currentUser";
@@ -59,6 +60,8 @@ export default async function Home() {
           text: true,
           category: true,
           budget: true,
+          currency: true,
+          city: true,
           status: true,
           /*
            * Стало ли желание историей этой недели. Нужно списку, чтобы
@@ -78,6 +81,9 @@ export default async function Home() {
         where: { id: user.id },
         select: {
           city: true,
+          currency: true,
+          awayCity: true,
+          awayUntil: true,
           radiusKm: true,
           budgetMax: true,
           socialMode: true,
@@ -120,7 +126,7 @@ export default async function Home() {
       // украшение и не роняет главную.
       getToday({
         id: user.id,
-        city: user.city,
+        city: user.here,
         locale,
         joyTraits: user.joyTraits,
         name: user.name,
@@ -155,6 +161,7 @@ export default async function Home() {
       };
     });
 
+  const here = currentCity(profile);
   return (
     <AppShell
       wishes={wishViews}
@@ -164,6 +171,8 @@ export default async function Home() {
       // а не форма хранения настроек.
       profile={{
         ...profile,
+        // Истёкшая «неделя в другом городе» — это снова дома.
+        awayCity: here !== profile.city ? here : null,
         nudges: notificationsEnabled(profile.notificationPreferences),
         joyTraits: parseJoyTraits(profile.joyTraits),
       }}
@@ -175,7 +184,8 @@ export default async function Home() {
       year={year}
       canAttachPhoto={isPhotoStorageConfigured()}
       locale={locale}
-      city={localizeCity(profile.city, locale)}
+      city={localizeCity(here, locale)}
+      currency={displayCurrency(profile)}
     />
   );
 }

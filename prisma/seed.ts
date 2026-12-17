@@ -45,6 +45,8 @@ async function main() {
       ...rest,
       source: "CURATED" as const,
       currency: "RSD",
+      // Явно: убранная из каталога метка сезона должна стереться и в базе.
+      seasons: rest.seasons ?? [],
       metadata: { slug },
       translations,
     };

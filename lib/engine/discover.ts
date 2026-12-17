@@ -7,9 +7,10 @@ import {
   type ContextProfile,
 } from "@/lib/engine/cardContext";
 import { getFeltGoodCategories } from "@/lib/engine/feltGood";
+import { availableHere } from "@/lib/engine/availability";
 import { liveExperienceWhere } from "@/lib/engine/liveExperiences";
 import { dailySeed, mixByKind } from "@/lib/engine/mix";
-import { sameCity } from "@/lib/engine/weekly";
+import { budgetCurrency, convert, currentCity, seasonHere } from "@/lib/money";
 import { localizeExperience } from "@/lib/i18n/experience";
 import { DEFAULT_LOCALE } from "@/lib/i18n/locale";
 import { prisma } from "@/lib/prisma";
@@ -28,8 +29,8 @@ import { getWeekForecast } from "@/lib/weather/openMeteo";
  *
  * Каждая карточка несёт контекст человека (lib/engine/cardContext.ts):
  * одну причину «почему тебе» и метку «когда» с погодой для уличного.
- * Афиша чужого города в ленту не попадает: событие в Белграде человеку
- * в Ереване не прожить, а вызовы и ритуалы к городу не привязаны.
+ * Что не прожить здесь и сейчас — событие чужого города, летнее зимой —
+ * в ленту не попадает (lib/engine/availability.ts).
  */
 
 export type DeckCard = {
@@ -79,12 +80,16 @@ export async function getDiscoverDeck(
         city: true,
         distanceKm: true,
         startTime: true,
+        seasons: true,
       },
     }),
     prisma.user.findUnique({
       where: { id: userId },
       select: {
         city: true,
+        currency: true,
+        awayCity: true,
+        awayUntil: true,
         radiusKm: true,
         budgetMax: true,
         mainBarrier: true,
@@ -99,7 +104,15 @@ export async function getDiscoverDeck(
     getFeltGoodCategories(userId),
   ]);
 
-  const userCity = user?.city ?? null;
+  const place = {
+    city: user?.city ?? null,
+    currency: user?.currency ?? null,
+    awayCity: user?.awayCity ?? null,
+    awayUntil: user?.awayUntil ?? null,
+  };
+  const userCity = currentCity(place);
+  const season = seasonHere(userCity);
+  const budgetIn = budgetCurrency(place);
   const profile: ContextProfile = {
     budgetMax: user?.budgetMax ?? null,
     radiusKm: user?.radiusKm ?? null,
@@ -110,9 +123,7 @@ export async function getDiscoverDeck(
     feltGood,
   };
 
-  const local = experiences.filter(
-    (e) => !(e.kind === "EVENT" && e.city && userCity && !sameCity(e.city, userCity)),
-  );
+  const local = experiences.filter((e) => availableHere(e, userCity, season));
   const deck = mixByKind(local, DECK_LIMIT, dailySeed(userId));
 
   // Прогноз нужен только если в колоде есть уличное событие с датой:
@@ -143,7 +154,11 @@ export async function getDiscoverDeck(
     return {
       ...card,
       ...localizeExperience({ ...card, translations: e.translations }, locale),
-      reason: cardReason(profile, e),
+      // Бюджет назван в своей валюте — цену сравниваем в ней же.
+      reason: cardReason(profile, {
+        ...e,
+        price: e.price == null ? null : convert(e.price, e.currency, budgetIn),
+      }),
       when: cardWhen(e, profile.timezone, forecast),
     };
   });

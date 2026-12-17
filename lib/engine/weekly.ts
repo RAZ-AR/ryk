@@ -14,24 +14,11 @@ import { getFeltGoodCategories } from "@/lib/engine/feltGood";
 import { DEFAULT_LOCALE } from "@/lib/i18n/locale";
 import { signedPhotoUrl } from "@/lib/storage/memoryPhotos";
 import { getWeekForecast, type DayWeather } from "@/lib/weather/openMeteo";
-import { findCity, normalizeCity } from "@/lib/cities";
+import { sameCity } from "@/lib/cities";
+export { sameCity };
 import { MOODS, pickForMood, type Mood } from "@/lib/engine/moods";
-
-/**
- * Один ли это город. Раньше сравнивали строки буква в букву, и человек с
- * «Belgrade» в профиле считался далеко от всего каталога (там «Белград»):
- * feasibility падала, и подборка тихо портилась.
- *
- * Знакомые города сравниваем по id из lib/cities.ts. Если хоть одна сторона
- * незнакома — хотя бы по нормализованной строке: два «Крагуевац» в разном
- * регистре всё ещё один город.
- */
-export function sameCity(a: string, b: string): boolean {
-  const ca = findCity(a);
-  const cb = findCity(b);
-  if (ca && cb) return ca.id === cb.id;
-  return normalizeCity(a) === normalizeCity(b);
-}
+import { availableHere } from "@/lib/engine/availability";
+import { budgetCurrency, convert, currentCity, seasonHere } from "@/lib/money";
 
 /*
  * Experience Engine v0 (ryk_docs/06-experience-engine.md).
@@ -346,9 +333,9 @@ export async function getWeeklyView(
 
     const owner = await prisma.user.findUnique({
       where: { id: userId },
-      select: { city: true, freeWindows: true },
+      select: { city: true, currency: true, awayCity: true, awayUntil: true, freeWindows: true },
     });
-    const forecast = await getWeekForecast(owner?.city ?? null, e.lat, e.lng);
+    const forecast = await getWeekForecast(owner ? currentCity(owner) : null, e.lat, e.lng);
     const byDate = new Map(forecast.map((d) => [d.date, d]));
 
     // История прожита — показываем воспоминание этой недели.
@@ -423,6 +410,9 @@ export async function getWeeklyView(
       select: {
         budgetMax: true,
         city: true,
+        currency: true,
+        awayCity: true,
+        awayUntil: true,
         radiusKm: true,
         mainBarrier: true,
         noveltyRatio: true,
@@ -463,14 +453,24 @@ export async function getWeeklyView(
   const socialMode = user?.socialMode ?? null;
   const budgetMax = user?.budgetMax ?? null;
   const radiusKm = user?.radiusKm ?? null;
-  const userCity = user?.city ?? null;
+  const place = {
+    city: user?.city ?? null,
+    currency: user?.currency ?? null,
+    awayCity: user?.awayCity ?? null,
+    awayUntil: user?.awayUntil ?? null,
+  };
+  const userCity = currentCity(place);
+  const season = seasonHere(userCity);
+  const budgetIn = budgetCurrency(place);
   const mainBarrier = user?.mainBarrier ?? null;
 
   const scored = experiences
+    .filter((e) => availableHere(e, userCity, season))
     .map((e) => {
       const isLiked = liked.has(e.category);
       const isDisliked = disliked.has(e.category);
-      const inBudget = budgetMax == null || e.price == null || e.price <= budgetMax;
+      const inBudget =
+        budgetMax == null || e.price == null || convert(e.price, e.currency, budgetIn) <= budgetMax;
       const nearby =
         (radiusKm == null || e.distanceKm == null || e.distanceKm <= radiusKm) &&
         (userCity == null || e.city == null || sameCity(e.city, userCity));

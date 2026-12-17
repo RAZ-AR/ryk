@@ -11,9 +11,15 @@ import { Input } from "@/components/Input";
 import { Select } from "@/components/Select";
 import styles from "./ProfileSheet.module.css";
 import { CityPicker } from "@/components/CityPicker";
+import { AwayPicker } from "@/components/money/AwayPicker";
+import { CURRENCIES, budgetCurrency } from "@/lib/money";
 
 export type ProfileView = {
   city: string | null;
+  /** Валюта бюджета и цен; null — по городу. */
+  currency: string | null;
+  /** Город этой недели; null — дома. */
+  awayCity: string | null;
   radiusKm: number;
   budgetMax: number | null;
   socialMode: SocialMode | null;
@@ -55,9 +61,11 @@ export function ProfileSheet({
 }) {
   const t = useTranslations("profile");
   const tCat = useTranslations("categories");
+  const tMoney = useTranslations("money");
 
   const [name, setName] = useState(profile.displayName ?? "");
   const [city, setCity] = useState(profile.city ?? "");
+  const [currency, setCurrency] = useState(profile.currency ?? "");
   const [radiusKm, setRadiusKm] = useState(String(profile.radiusKm));
   const [budgetMax, setBudgetMax] = useState(
     profile.budgetMax != null ? String(profile.budgetMax) : "",
@@ -99,6 +107,7 @@ export function ProfileSheet({
         nudges,
         joyTraits: [...traits],
         displayName: name,
+        currency: currency || null,
       });
       // Свежую страницу приносит ответ действия (revalidatePath).
       if (res.ok) {
@@ -156,6 +165,8 @@ export function ProfileSheet({
           />
         </div>
 
+        <AwayPicker home={profile.city} away={profile.awayCity} />
+
         <div className={styles.row}>
           <label className={styles.field}>
             <span className={styles.label}>{t("radiusLabel")}</span>
@@ -173,6 +184,20 @@ export function ProfileSheet({
               value={budgetMax}
               onChange={(e) => setBudgetMax(e.target.value.replace(/[^\d]/g, ""))}
             />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.label}>{t("currencyLabel")}</span>
+            <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
+              <option value="">
+                {t("currencyAuto")} ·{" "}
+                {budgetCurrency({ city, currency: null, awayCity: null, awayUntil: null })}
+              </option>
+              {CURRENCIES.map((c) => (
+                <option key={c} value={c}>
+                  {c} · {tMoney(c)}
+                </option>
+              ))}
+            </Select>
           </label>
         </div>
 

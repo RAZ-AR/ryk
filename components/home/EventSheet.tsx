@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCardContextText } from "@/components/home/useCardContextText";
 import { formatNumber } from "@/lib/i18n/locale";
+import { useMoney } from "@/components/money/usePrice";
 import { selectStory } from "@/app/actions/weekly";
 import type { DeckCard } from "@/lib/engine/discover";
 import { Button } from "@/components/Button";
@@ -40,6 +41,7 @@ export function EventSheet({
   const tKind = useTranslations("kinds");
   const tWeek = useTranslations("week");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
+  const money = useMoney();
   const locale = useLocale();
   const [pending, start] = useTransition();
   const [failed, setFailed] = useState(false);
@@ -51,12 +53,7 @@ export function EventSheet({
       else setFailed(true);
     });
 
-  const priceLabel =
-    card.price == null
-      ? null
-      : card.price === 0
-        ? tWeek("priceFree")
-        : `${formatNumber(card.price, locale)} ${card.currency === "RSD" ? tWeek("currencyRSD") : card.currency}`;
+  const priceLabel = money.price(card.price, card.currency, card.kind === "EVENT");
 
   const durationLabel =
     card.durationMin == null

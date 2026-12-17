@@ -5,6 +5,8 @@ import { getLocale } from "next-intl/server";
 import { track } from "@/lib/analytics/track";
 import { getSession } from "@/lib/auth/session";
 import { structureWish, type StructuredWish } from "@/lib/ai/structureWish";
+import { cityById } from "@/lib/cities";
+import { asCurrency, budgetCurrency, type Currency } from "@/lib/money";
 import { weekStartUTC } from "@/lib/engine/weekly";
 import { localizeExperience } from "@/lib/i18n/experience";
 import { prisma } from "@/lib/prisma";
@@ -15,7 +17,7 @@ import { prisma } from "@/lib/prisma";
  */
 
 export type StructureResult =
-  { ok: true; structured: StructuredWish } | { ok: false; reason: string };
+  { ok: true; structured: StructuredWish; currency: Currency } | { ok: false; reason: string };
 
 /** Шаг «Ryk понял так» — разбор без сохранения. */
 export async function analyzeWish(text: string): Promise<StructureResult> {
@@ -24,14 +26,25 @@ export async function analyzeWish(text: string): Promise<StructureResult> {
   const trimmed = text.trim();
   if (trimmed.length < 3) return { ok: false, reason: "too_short" };
 
-  const structured = await structureWish(trimmed.slice(0, 500));
-  return { ok: true, structured };
+  // Бюджет желания — в той же валюте, что и бюджет человека.
+  const user = await prisma.user.findUnique({
+    where: { id: session.userId },
+    select: { city: true, currency: true, awayCity: true, awayUntil: true },
+  });
+  const currency = user ? budgetCurrency(user) : "RSD";
+  const structured = await structureWish(trimmed.slice(0, 500), currency);
+  return { ok: true, structured, currency };
 }
 
 export type AddResult = { ok: true } | { ok: false; reason: string };
 
 /** Сохранить желание (после подтверждения разбора). */
-export async function addWish(text: string, structured: StructuredWish): Promise<AddResult> {
+export async function addWish(
+  text: string,
+  structured: StructuredWish,
+  /** Валюта бюджета и где хочется прожить; null — где угодно. */
+  place: { currency: string; cityId: string | null } = { currency: "RSD", cityId: null },
+): Promise<AddResult> {
   const session = await getSession();
   if (!session) return { ok: false, reason: "no_session" };
   const trimmed = text.trim();
@@ -44,6 +57,9 @@ export async function addWish(text: string, structured: StructuredWish): Promise
         text: trimmed.slice(0, 500),
         category: structured.category,
         budget: structured.budget,
+        // Открытая точка входа: незнакомую валюту и город не пишем.
+        currency: asCurrency(place.currency),
+        city: (place.cityId && cityById(place.cityId)?.names.ru) || null,
         status: structured.timing,
       },
     });

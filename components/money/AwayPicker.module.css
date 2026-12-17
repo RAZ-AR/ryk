@@ -1,0 +1,16 @@
+.away {
+  display: flex;
+  align-items: center;
+  gap: var(--ryk-space-2);
+  flex-wrap: wrap;
+}
+
+.label {
+  font-family: var(--ryk-font-ui);
+  font-size: 13px;
+  color: var(--ryk-text-secondary);
+}
+
+.select {
+  width: auto;
+}

@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import type { Locale, SocialMode } from "@/generated/prisma/enums";
 import { track } from "@/lib/analytics/track";
-import { canonicalCity } from "@/lib/cities";
+import { canonicalCity, cityById } from "@/lib/cities";
+import { weekStartUTC } from "@/lib/engine/weekly";
+import { asCurrency } from "@/lib/money";
 import { sanitizeJoyTraits } from "@/lib/engine/joyTraits";
 import { normalizeDisplayName } from "@/lib/user/displayName";
 import { clearSession, getSession } from "@/lib/auth/session";
@@ -38,6 +40,8 @@ export type ProfileInput = {
   joyTraits?: string[];
   /** Как обращаться; пусто — по имени из Telegram. Не передано — не трогаем. */
   displayName?: string | null;
+  /** Валюта бюджета и цен; null — по городу. Не передано — не трогаем. */
+  currency?: string | null;
 };
 
 export async function updateProfile(input: ProfileInput): Promise<ProfileResult> {
@@ -91,6 +95,7 @@ export async function updateProfile(input: ProfileInput): Promise<ProfileResult>
         // Только известные черты: action — открытая точка входа.
         ...(input.joyTraits !== undefined && { joyTraits: sanitizeJoyTraits(input.joyTraits) }),
         ...(displayName !== undefined && { displayName }),
+        ...(input.currency !== undefined && { currency: asCurrency(input.currency) }),
       },
     });
   } catch {
@@ -105,6 +110,30 @@ export async function updateProfile(input: ProfileInput): Promise<ProfileResult>
    */
   await setLocaleCookie(input.locale);
 
+  revalidatePath("/");
+  return { ok: true };
+}
+
+/**
+ * «На этой неделе я в …»: лента, погода и цены — из этого города до конца
+ * недели, потом сами возвращаются к домашнему. null — снова дома.
+ */
+export async function setAwayCity(cityId: string | null): Promise<ProfileResult> {
+  const session = await getSession();
+  if (!session) return { ok: false, reason: "no_session" };
+  const city = cityId ? cityById(cityId) : null;
+  if (cityId && !city) return { ok: false, reason: "invalid" };
+
+  const until = weekStartUTC();
+  until.setUTCDate(until.getUTCDate() + 7);
+  try {
+    await prisma.user.update({
+      where: { id: session.userId },
+      data: { awayCity: city?.names.ru ?? null, awayUntil: city ? until : null },
+    });
+  } catch {
+    return { ok: false, reason: "db_error" };
+  }
   revalidatePath("/");
   return { ok: true };
 }

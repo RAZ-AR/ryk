@@ -183,11 +183,9 @@
     },
     "empty": "Aún no hay ideas que encajen esta semana.",
     "sponsored": "patrocinado",
-    "priceFree": "gratis",
     "hours": "h",
     "minutes": "min",
     "km": "km",
-    "currencyRSD": "RSD",
     "why": {
       "FELT_GOOD": "la última vez sentó bien — «{category}»",
       "LIKED_CATEGORY": "te gusta «{category}»",
@@ -243,7 +241,6 @@
     "budgetLabel": "Presupuesto",
     "whenLabel": "Cuándo",
     "budgetUnknown": "cualquiera",
-    "budgetUnit": "RSD",
     "save": "Guardar en deseos",
     "saving": "Guardando…",
     "cancel": "Cancelar",
@@ -274,7 +271,10 @@
       "6": "sáb",
       "7": "dom"
     },
-    "gather": "Montemos algo"
+    "gather": "Montemos algo",
+    "whereLabel": "Dónde",
+    "whereAny": "en cualquier lugar",
+    "currencyLabel": "Moneda"
   },
   "categories": {
     "NATURE": "Naturaleza",
@@ -358,7 +358,11 @@
     "deleteConfirmBody": "Todas las historias, recuerdos y deseos se borrarán sin posibilidad de recuperarlos. Esto no se puede deshacer.",
     "deleteConfirmYes": "Sí, eliminar todo",
     "deleteConfirmCancel": "Cambié de idea",
-    "deleting": "Eliminando…"
+    "deleting": "Eliminando…",
+    "currencyLabel": "Moneda",
+    "currencyAuto": "según la ciudad",
+    "awayLabel": "Esta semana estoy en",
+    "awayHome": "en casa"
   },
   "onboarding": {
     "welcome": {
@@ -766,5 +770,14 @@
     "free": "libre",
     "share": "Enviar a un chat",
     "shareText": "Montemos algo: {title}. Elige qué traes"
+  },
+  "money": {
+    "free": "gratis",
+    "RSD": "RSD",
+    "AMD": "AMD",
+    "EUR": "€",
+    "USD": "$",
+    "RUB": "₽",
+    "GEL": "GEL"
   }
 }

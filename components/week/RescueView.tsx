@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatNumber } from "@/lib/i18n/locale";
+import { useMoney } from "@/components/money/usePrice";
 import { applyRescue, deferWeek, startRescue } from "@/app/actions/rescue";
 import type { BarrierType } from "@/generated/prisma/enums";
 import type { RescueOption } from "@/lib/engine/rescue";
@@ -31,6 +32,7 @@ export function RescueView({ onBack }: { onBack: () => void }) {
   const t = useTranslations("week");
   const tCat = useTranslations("categories");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
+  const { price: priceLabel } = useMoney();
   const locale = useLocale();
 
   const [barrier, setBarrier] = useState<BarrierType | null>(null);
@@ -58,13 +60,6 @@ export function RescueView({ onBack }: { onBack: () => void }) {
     startDefer(async () => {
       await deferWeek();
     });
-
-  const priceLabel = (price: number | null, currency: string) => {
-    if (price == null) return null;
-    if (price === 0) return t("priceFree");
-    const unit = currency === "RSD" ? t("currencyRSD") : currency;
-    return `${formatNumber(price, locale)} ${unit}`;
-  };
 
   const durationLabel = (min: number | null) =>
     min == null

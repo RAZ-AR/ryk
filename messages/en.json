@@ -183,11 +183,9 @@
     },
     "empty": "No fitting ideas this week yet.",
     "sponsored": "sponsored",
-    "priceFree": "free",
     "hours": "h",
     "minutes": "min",
     "km": "km",
-    "currencyRSD": "RSD",
     "why": {
       "FELT_GOOD": "it felt good last time — “{category}”",
       "LIKED_CATEGORY": "you like {category}",
@@ -243,7 +241,6 @@
     "budgetLabel": "Budget",
     "whenLabel": "When",
     "budgetUnknown": "any",
-    "budgetUnit": "RSD",
     "save": "Save to wishes",
     "saving": "Saving…",
     "cancel": "Cancel",
@@ -274,7 +271,10 @@
       "6": "Sat",
       "7": "Sun"
     },
-    "gather": "Let’s make a plan"
+    "gather": "Let’s make a plan",
+    "whereLabel": "Where",
+    "whereAny": "anywhere",
+    "currencyLabel": "Currency"
   },
   "categories": {
     "NATURE": "Nature",
@@ -358,7 +358,11 @@
     "deleteConfirmBody": "All stories, memories and wishes will be erased with no way back. This can't be undone.",
     "deleteConfirmYes": "Yes, delete everything",
     "deleteConfirmCancel": "Changed my mind",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "currencyLabel": "Currency",
+    "currencyAuto": "by city",
+    "awayLabel": "This week I am in",
+    "awayHome": "home"
   },
   "onboarding": {
     "welcome": {
@@ -766,5 +770,14 @@
     "free": "free",
     "share": "Send to a chat",
     "shareText": "Let’s do it: {title}. Pick what you’ll bring"
+  },
+  "money": {
+    "free": "free",
+    "RSD": "RSD",
+    "AMD": "AMD",
+    "EUR": "€",
+    "USD": "$",
+    "RUB": "₽",
+    "GEL": "GEL"
   }
 }

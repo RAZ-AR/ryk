@@ -201,11 +201,9 @@
     },
     "empty": "На этой неделе пока нет подходящих идей.",
     "sponsored": "спонсор",
-    "priceFree": "бесплатно",
     "hours": "ч",
     "minutes": "мин",
     "km": "км",
-    "currencyRSD": "дин",
     "why": {
       "FELT_GOOD": "в прошлый раз было хорошо — «{category}»",
       "LIKED_CATEGORY": "тебе нравится «{category}»",
@@ -266,7 +264,6 @@
     "budgetLabel": "Бюджет",
     "whenLabel": "Когда",
     "budgetUnknown": "не важно",
-    "budgetUnit": "дин",
     "save": "Сохранить в желания",
     "saving": "Сохраняем…",
     "cancel": "Отмена",
@@ -297,7 +294,10 @@
       "6": "сб",
       "7": "вс"
     },
-    "gather": "Давай устроим"
+    "gather": "Давай устроим",
+    "whereLabel": "Где",
+    "whereAny": "где угодно",
+    "currencyLabel": "Валюта"
   },
   "categories": {
     "NATURE": "Природа",
@@ -381,7 +381,11 @@
     "deleteConfirmBody": "Все истории, воспоминания и желания будут стёрты без возможности восстановить. Это нельзя отменить.",
     "deleteConfirmYes": "Да, удалить всё",
     "deleteConfirmCancel": "Передумал(а)",
-    "deleting": "Удаляем…"
+    "deleting": "Удаляем…",
+    "currencyLabel": "Валюта",
+    "currencyAuto": "по городу",
+    "awayLabel": "На этой неделе я в",
+    "awayHome": "дома"
   },
   "onboarding": {
     "welcome": {
@@ -766,5 +770,14 @@
     "free": "свободно",
     "share": "Отправить в чат",
     "shareText": "Давай устроим: {title}. Забирай, что понесёшь"
+  },
+  "money": {
+    "free": "бесплатно",
+    "RSD": "дин",
+    "AMD": "драм",
+    "EUR": "€",
+    "USD": "$",
+    "RUB": "₽",
+    "GEL": "лари"
   }
 }

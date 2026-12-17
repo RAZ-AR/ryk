@@ -108,6 +108,22 @@ export function findCity(city: string | null | undefined): City | null {
   return BY_ALIAS.get(normalizeCity(city)) ?? null;
 }
 
+/**
+ * Один ли это город. Раньше сравнивали строки буква в букву, и человек с
+ * «Belgrade» в профиле считался далеко от всего каталога (там «Белград»):
+ * feasibility падала, и подборка тихо портилась.
+ *
+ * Знакомые города сравниваем по id из lib/cities.ts. Если хоть одна сторона
+ * незнакома — хотя бы по нормализованной строке: два «Крагуевац» в разном
+ * регистре всё ещё один город.
+ */
+export function sameCity(a: string, b: string): boolean {
+  const ca = findCity(a);
+  const cb = findCity(b);
+  if (ca && cb) return ca.id === cb.id;
+  return normalizeCity(a) === normalizeCity(b);
+}
+
 /** Дальше этого от центра пилотного города — уже не он. Нови-Сад и Белград — 75 км друг от друга. */
 const NEAR_KM = 60;
 

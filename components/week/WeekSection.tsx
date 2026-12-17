@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatNumber } from "@/lib/i18n/locale";
+import { useMoney } from "@/components/money/usePrice";
+import { AwayPicker } from "@/components/money/AwayPicker";
 import {
   trackCalendarAdded,
   trackCandidatesViewed,
@@ -31,10 +33,20 @@ import styles from "./WeekSection.module.css";
 
 const SOCIAL_KEYS = ["SOLO", "CLOSE_ONES", "NEW_PEOPLE"] as const;
 
-export function WeekSection({ view }: { view: WeeklyView }) {
+export function WeekSection({
+  view,
+  home,
+  away,
+}: {
+  view: WeeklyView;
+  /** Домашний город и город этой недели — для «На этой неделе я в …». */
+  home: string | null;
+  away: string | null;
+}) {
   const t = useTranslations("week");
   const tCat = useTranslations("categories");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
+  const { price: priceLabel } = useMoney();
   const locale = useLocale();
 
   const [idx, setIdx] = useState(0);
@@ -59,13 +71,6 @@ export function WeekSection({ view }: { view: WeeklyView }) {
     viewedRef.current = true;
     void trackCandidatesViewed(candidateCount);
   }, [candidateCount]);
-
-  const priceLabel = (price: number | null, currency: string) => {
-    if (price == null) return "";
-    if (price === 0) return t("priceFree");
-    const unit = currency === "RSD" ? t("currencyRSD") : currency;
-    return `${formatNumber(price, locale)} ${unit}`;
-  };
 
   const durationLabel = (min: number | null) => {
     if (min == null) return "—";
@@ -434,6 +439,7 @@ export function WeekSection({ view }: { view: WeeklyView }) {
       <div className={styles.wrap}>
         <SvcLabel tone="pink">{t("kicker")}</SvcLabel>
         <p className={styles.empty}>{t("empty")}</p>
+        <AwayPicker home={home} away={away} />
       </div>
     );
   }
@@ -443,6 +449,7 @@ export function WeekSection({ view }: { view: WeeklyView }) {
       <div className={styles.wrap}>
         <SvcLabel tone="pink">{t("kicker")}</SvcLabel>
         <h1 className={styles.moodTitle}>{t("moodTitle")}</h1>
+        <AwayPicker home={home} away={away} />
         <div className={styles.moods}>
           {MOODS.map((m) => (
             <button
