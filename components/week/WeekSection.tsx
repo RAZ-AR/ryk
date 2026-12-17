@@ -23,6 +23,7 @@ import { Input } from "@/components/Input";
 import { RykNote } from "@/components/RykNote";
 import { SvcLabel } from "@/components/SvcLabel";
 import { Ticket } from "@/components/Ticket";
+import { MOODS, type Mood } from "@/lib/engine/moods";
 import { CheckinView } from "./CheckinView";
 import { RescueView } from "./RescueView";
 import styles from "./WeekSection.module.css";
@@ -36,6 +37,7 @@ export function WeekSection({ view }: { view: WeeklyView }) {
   const locale = useLocale();
 
   const [idx, setIdx] = useState(0);
+  const [mood, setMood] = useState<Mood | null>(null);
   const [choosing, startChoose] = useTransition();
   const [showRescue, setShowRescue] = useState(false);
 
@@ -420,12 +422,40 @@ export function WeekSection({ view }: { view: WeeklyView }) {
   }
 
   // ─────────────── Choose: кандидаты ───────────────
-  const candidates = view.candidates;
+  // Под настроением может ничего не остаться — тогда обычные кандидаты.
+  const moodPicks = mood ? view.moods[mood] : [];
+  const candidates = moodPicks.length > 0 ? moodPicks : view.candidates;
   if (candidates.length === 0) {
     return (
       <div className={styles.wrap}>
         <SvcLabel tone="pink">{t("kicker")}</SvcLabel>
         <p className={styles.empty}>{t("empty")}</p>
+      </div>
+    );
+  }
+
+  if (!mood) {
+    return (
+      <div className={styles.wrap}>
+        <SvcLabel tone="pink">{t("kicker")}</SvcLabel>
+        <h1 className={styles.moodTitle}>{t("moodTitle")}</h1>
+        <div className={styles.moods}>
+          {MOODS.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={styles.mood}
+              data-mood={m}
+              onClick={() => {
+                setIdx(0);
+                setMood(m);
+              }}
+            >
+              <span className={styles.moodShape} aria-hidden="true" />
+              {t(`mood.${m}`)}
+            </button>
+          ))}
+        </div>
       </div>
     );
   }
@@ -443,7 +473,7 @@ export function WeekSection({ view }: { view: WeeklyView }) {
       <div className={styles.header}>
         <div>
           <SvcLabel tone="pink">{t("kicker")}</SvcLabel>
-          <div className={styles.heading}>{t("candidate")}</div>
+          <div className={styles.heading}>{t(`mood.${mood}Short`)}</div>
         </div>
         <span className={styles.counter}>
           {idx + 1}
@@ -474,6 +504,10 @@ export function WeekSection({ view }: { view: WeeklyView }) {
           ) : null}
         </Ticket>
       </div>
+
+      <Button variant="link" onClick={() => setMood(null)}>
+        {t("moodChange")}
+      </Button>
 
       <div className={styles.actions}>
         <Button

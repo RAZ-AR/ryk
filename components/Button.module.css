@@ -22,13 +22,15 @@
   padding: 14px var(--ryk-space-6);
   min-height: 52px;
   transition:
-    transform var(--ryk-duration-micro) var(--ryk-ease),
+    transform var(--ryk-duration-micro) var(--ryk-spring),
+    border-radius var(--ryk-duration-standard) var(--ryk-spring),
     background-color var(--ryk-duration-micro) var(--ryk-ease),
     opacity var(--ryk-duration-micro) var(--ryk-ease);
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.96);
+  border-radius: 18px;
 }
 
 .btn:focus-visible {
@@ -39,8 +41,8 @@
 /* Главное действие — заливка краской. На негативе — заливка бумагой. */
 .primary,
 .grey {
-  background: var(--ryk-ink);
-  color: var(--ryk-on-ink);
+  background: var(--ryk-btn-bg);
+  color: var(--ryk-btn-fg);
 }
 
 .secondary {

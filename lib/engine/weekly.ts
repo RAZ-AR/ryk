@@ -15,6 +15,7 @@ import { DEFAULT_LOCALE } from "@/lib/i18n/locale";
 import { signedPhotoUrl } from "@/lib/storage/memoryPhotos";
 import { getWeekForecast, type DayWeather } from "@/lib/weather/openMeteo";
 import { findCity, normalizeCity } from "@/lib/cities";
+import { MOODS, pickForMood, type Mood } from "@/lib/engine/moods";
 
 /**
  * Один ли это город. Раньше сравнивали строки буква в букву, и человек с
@@ -226,7 +227,7 @@ export type DayOption = {
 };
 
 export type WeeklyView =
-  | { kind: "choose"; weekStart: string; candidates: Candidate[] }
+  | { kind: "choose"; moods: Record<Mood, Candidate[]>; weekStart: string; candidates: Candidate[] }
   /** История выбрана (или спасена) но день не подтверждён — экран commitment. */
   | { kind: "commit"; weekStart: string; story: SelectedStory; days: DayOption[] }
   /** История подтверждена — план недели с контекстной подсказкой. */
@@ -549,7 +550,7 @@ export async function getWeeklyView(
     take(s);
   }
 
-  const candidates: Candidate[] = picked.map((s) => {
+  const toCandidate = (s: (typeof scored)[number]): Candidate => {
     // Отбор идёт по цене, длительности и категории — они от языка не зависят,
     // поэтому переводим только то, что дошло до экрана.
     const text = localizeExperience(s.e, locale);
@@ -567,7 +568,12 @@ export async function getWeeklyView(
       whyCode: s.whyCode,
       whyCategory: s.whyCategory,
     };
-  });
+  };
 
-  return { kind: "choose", weekStart: weekStartIso, candidates };
+  const ranked = scored.map((s) => ({ s, category: s.e.category, kind: s.e.kind }));
+  const moods = Object.fromEntries(
+    MOODS.map((m) => [m, pickForMood(ranked, m).map((x) => toCandidate(x.s))]),
+  ) as Record<Mood, Candidate[]>;
+
+  return { kind: "choose", weekStart: weekStartIso, candidates: picked.map(toCandidate), moods };
 }

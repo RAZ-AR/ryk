@@ -73,7 +73,7 @@ export function TelegramBootstrap() {
   return (
     <div className={styles.wrap}>
       <Image
-        src="/ryk-logo-blue.svg"
+        src="/ryk-logo-plum.svg"
         alt="Ryk"
         width={406}
         height={271}

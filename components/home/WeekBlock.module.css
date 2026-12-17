@@ -111,8 +111,8 @@
   margin-top: var(--ryk-space-5);
   padding: 0 var(--ryk-space-5);
   border-radius: var(--ryk-radius-pill);
-  background: var(--ryk-ink);
-  color: var(--ryk-on-ink);
+  background: var(--ryk-btn-bg);
+  color: var(--ryk-btn-fg);
   font-weight: 500;
   font-size: 15px;
   letter-spacing: -0.01em;

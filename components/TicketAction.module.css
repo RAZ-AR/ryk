@@ -36,8 +36,8 @@
 
 /* Цвета от материала: на бумаге — краска с бумажным текстом, на негативе — наоборот. */
 .yes {
-  background: var(--ryk-ink);
-  color: var(--ryk-on-ink);
+  background: var(--ryk-btn-bg);
+  color: var(--ryk-btn-fg);
 }
 
 @media (hover: hover) {

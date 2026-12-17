@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { printHash } from "@/lib/ui/print";
 import { PrintArt } from "./PrintArt";
 import styles from "./Ticket.module.css";
 
@@ -95,6 +96,7 @@ export function Ticket({
         .filter(Boolean)
         .join(" ")}
       data-stamped={stamped ? "" : undefined}
+      data-tint={printHash(title) % 4}
     >
       <div className={styles.face}>
         <div className={styles.art}>

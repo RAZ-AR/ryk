@@ -1,47 +1,47 @@
 /*
  * Ryk design tokens — единственный источник значений в коде.
- * Соответствует ryk_docs/17-design-system.md v3.0 «Одна краска» (ADR-017).
+ * Соответствует ryk_docs/17-design-system.md v4.0 «Live» (ADR-018).
  *
- * Направление: всё напечатано одной краской — ультрамарином по кремовой
- * бумаге. Чёрного, розового и пастелей нет. Картинки карточек — растровый
- * оттиск той же краской (components/PrintArt.tsx). Самое важное на экране
- * печатается негативом: заливка краской, текст цвета бумаги.
+ * Направление: Material 3 Expressive — сиреневая бумага, сливовый текст,
+ * фиолетовое действие, коралл и лайм как цвета карточек, фигурные формы,
+ * огромный курсив в заголовках.
  *
  * Правило: hex-литералов в компонентах нет. Новый оттенок — сначала в док, потом сюда.
  */
 
 /* ═══ 1. Материалы: сырые значения. В компонентах напрямую не используются. ═══ */
 :root {
-  /* Бумага */
-  --tk-page: #f3ede3;
-  --tk-paper: #fbf8f2; /* поднятая бумага: док, листы, поля ввода */
-  --tk-paper-2: #eee7db; /* углубление: подложка корешка, неактивная пилюля */
-  --tk-paper-3: #e4dbcb;
+  --tk-page: #fcebff;
+  --tk-paper: #fff8ff;
+  --tk-paper-2: #f0d3ff;
+  --tk-paper-3: #e3c0ff;
 
-  /*
-   * Краска и её оттенки. Контраст на --tk-page: ink 6.9:1, ink-2 6.4:1,
-   * muted 5.3:1 (на paper-2 — 5.0:1). Disabled — ниже AA намеренно:
-   * неактивные элементы из требования контраста исключены (WCAG 1.4.3).
-   */
-  --tk-ink: #1a3ad6;
-  --tk-ink-press: #142fb0;
-  --tk-ink-2: #2a45cc;
-  --tk-ink-muted: #4458c2;
-  --tk-ink-faint: #4458c2;
-  --tk-ink-disabled: #9aa4d8;
-  --tk-ink-line: rgba(26, 58, 214, 0.22);
-  --tk-ink-wash: rgba(26, 58, 214, 0.07);
-  --tk-ink-dash: rgba(26, 58, 214, 0.4);
-  --tk-ink-dash-muted: rgba(26, 58, 214, 0.32);
+  /* Текст. На --tk-page: ink 15:1, ink-2 12:1, muted 8:1. */
+  --tk-ink: #2b0a45;
+  --tk-ink-press: #43128a;
+  --tk-ink-2: #43205f;
+  --tk-ink-muted: #5e3b7a;
+  --tk-ink-faint: #5e3b7a;
+  --tk-ink-disabled: #a98fbf;
+  --tk-ink-line: rgba(43, 10, 69, 0.16);
+  --tk-ink-wash: rgba(43, 10, 69, 0.07);
+  --tk-ink-dash: rgba(43, 10, 69, 0.4);
+  --tk-ink-dash-muted: rgba(43, 10, 69, 0.32);
 
-  /* Бумага на краске (негатив): 6.9:1 и 5.1:1 */
-  --tk-on-ink: #f3ede3;
-  --tk-on-ink-muted: #c7cdf0;
-  --tk-on-ink-line: rgba(243, 237, 227, 0.3);
-  --tk-on-ink-wash: rgba(243, 237, 227, 0.12);
+  /* Действие и цвета карточек. ink на любом из карточных — 7:1 и выше. */
+  --tk-violet: #5b1fa6;
+  --tk-orchid: #c9a0ff;
+  --tk-coral: #f2999b;
+  --tk-lime: #dfff9a;
+  --tk-night: #2b0b38;
 
-  /* Затемнение под листом — та же краска, только глубже */
-  --tk-scrim: rgba(12, 22, 82, 0.32);
+  /* Текст на фиолетовой заливке (негатив): 9.6:1 и 6.5:1 */
+  --tk-on-ink: #ffffff;
+  --tk-on-ink-muted: #e3c4ff;
+  --tk-on-ink-line: rgba(255, 255, 255, 0.28);
+  --tk-on-ink-wash: rgba(255, 255, 255, 0.12);
+
+  --tk-scrim: rgba(43, 11, 56, 0.4);
 }
 
 /*
@@ -59,8 +59,15 @@
   --ryk-grey: var(--tk-paper-3);
   --ryk-grey-surface: var(--tk-paper-2);
   /* Заливка краской — главное действие, выбранное, активный пункт дока */
-  --ryk-fill-ink: var(--tk-ink);
+  --ryk-fill-ink: var(--tk-violet);
   --ryk-fill-ink-press: var(--tk-ink-press);
+  --ryk-btn-bg: var(--tk-violet);
+  --ryk-btn-fg: var(--tk-on-ink);
+  --ryk-orchid: var(--tk-orchid);
+  --ryk-coral: var(--tk-coral);
+  --ryk-lime: var(--tk-lime);
+  --ryk-night: var(--tk-night);
+  --ryk-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
   --ryk-wash: var(--tk-ink-wash);
   --ryk-scrim: var(--tk-scrim);
 
@@ -117,9 +124,9 @@
    */
   --ryk-radius-none: 12px; /* имя историческое */
   --ryk-radius-field: 12px;
-  --ryk-radius-card: 24px;
+  --ryk-radius-card: 28px;
   --ryk-radius-photo: 12px;
-  --ryk-radius-ticket: 24px;
+  --ryk-radius-ticket: 32px;
   --ryk-radius-sheet: 28px;
   --ryk-radius-dock: 999px;
   --ryk-radius-dock-pill: 999px;
@@ -132,11 +139,11 @@
    * затемнения под листом). Два слоя: короткий у кромки + широкий выход.
    * Нажимаемое без карточки (кнопки, док) по-прежнему держит линия.
    */
-  --ryk-shadow-ticket: 0 1px 2px rgba(12, 22, 82, 0.08), 0 18px 36px -18px rgba(12, 22, 82, 0.38);
-  --ryk-drop-ticket: drop-shadow(0 10px 18px rgba(12, 22, 82, 0.16));
-  --ryk-shadow-card: 0 1px 2px rgba(12, 22, 82, 0.06), 0 10px 24px -12px rgba(12, 22, 82, 0.26);
-  --ryk-shadow-dock: inset 0 0 0 1.5px var(--tk-ink);
-  --ryk-shadow-toast: 0 16px 36px -14px rgba(12, 22, 82, 0.4);
+  --ryk-shadow-ticket: 0 1px 2px rgba(43, 11, 56, 0.08), 0 18px 36px -18px rgba(43, 11, 56, 0.38);
+  --ryk-drop-ticket: drop-shadow(0 10px 18px rgba(43, 11, 56, 0.16));
+  --ryk-shadow-card: 0 1px 2px rgba(43, 11, 56, 0.06), 0 10px 24px -12px rgba(43, 11, 56, 0.26);
+  --ryk-shadow-dock: 0 12px 28px -14px rgba(43, 11, 56, 0.45);
+  --ryk-shadow-toast: 0 16px 36px -14px rgba(43, 11, 56, 0.4);
   --ryk-outline: inset 0 0 0 1.5px var(--tk-ink);
 
   /* --- Motion: коротко и по делу --- */
@@ -148,18 +155,16 @@
 
   /*
    * --- Гарнитуры (переменные приходят из next/font в layout.tsx) ---
-   * Гротеск говорит (Inter Tight): интерфейс, заголовки, текст.
-   * Курсивная антиква чувствует (Source Serif 4 italic): вторая строка
-   * заголовка, реплика, «голос» карточки. Моно считает (IBM Plex Mono):
-   * подписи капсом, цены, время. Рукописного больше нет — его роль у курсива.
+   * Playfair Display italic — заголовки (загружен только курсив 800/900).
+   * Onest — интерфейс и текст. JetBrains Mono — подписи, даты, цены.
    */
-  --ryk-font-ui: var(--font-grotesk), system-ui, sans-serif;
-  --ryk-font-display: var(--font-grotesk), system-ui, sans-serif;
-  --ryk-font-serif: var(--font-grotesk), system-ui, sans-serif;
-  --ryk-font-ticket: var(--font-grotesk), system-ui, sans-serif;
-  --ryk-font-voice: var(--font-serif), Georgia, serif;
-  --ryk-font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --ryk-font-hand: var(--font-serif), Georgia, serif;
+  --ryk-font-ui: var(--font-text), system-ui, sans-serif;
+  --ryk-font-display: var(--font-display), Georgia, serif;
+  --ryk-font-serif: var(--font-text), system-ui, sans-serif;
+  --ryk-font-ticket: var(--font-display), Georgia, serif;
+  --ryk-font-voice: var(--font-text), system-ui, sans-serif;
+  --ryk-font-mono: var(--font-mono), ui-monospace, monospace;
+  --ryk-font-hand: var(--font-text), system-ui, sans-serif;
 
   /* --- Детали --- */
   --ryk-perforation: 1px dashed var(--ryk-border-dashed);

@@ -22,14 +22,14 @@
     "oneByOne": "Una por una →",
     "welcomeLine": "y la historia de la semana la elegimos juntos",
     "welcomeAction": "A la historia de la semana →",
-    "feedEmpty": "Por ahora lo has visto todo. Aparecerá más cuando el curador lo añada.",
+    "feedEmpty": "Eso es todo. Ve a vivir. Mañana habrá más.",
     "noDate": "sin fecha",
     "open": "Abrir",
     "close": "Cerrar",
     "weekKicker": "Tu semana",
     "weekDone": "Semana vivida",
     "weekQuiet": "Una semana tranquila",
-    "chooseTitle": "Elige tu historia de la semana",
+    "chooseTitle": "¿Quién serás esta semana?",
     "chooseLine": "{count} ideas esperando — elige una.",
     "commitLine": "Historia elegida. Falta escoger el día.",
     "committedWith": "Vas con {who}",
@@ -80,8 +80,8 @@
     "title": "Feed",
     "hint": "Desliza a la derecha si te interesa, a la izquierda si no. Lo que te guste irá a deseos.",
     "counter": "{current} de {total}",
-    "yes": "Me interesa",
-    "no": "No es lo mío",
+    "yes": "Soy yo",
+    "no": "En otra vida",
     "verdictYes": "Me interesa",
     "verdictNo": "Paso",
     "emptyTitle": "Por ahora lo has visto todo.",
@@ -196,7 +196,7 @@
       "FRESH": "nuevo para ti"
     },
     "checkinKicker": "Check-in",
-    "checkinTitle": "Este momento ya es tuyo.",
+    "checkinTitle": "¿Cómo acabó?",
     "checkinQuestion": "{story} — ¿salió?",
     "done": "Hecho ✓",
     "moved": "Aplazado",
@@ -212,7 +212,22 @@
     "savingMemory": "Guardando…",
     "completedKicker": "Historia vivida",
     "completedNote": "esta semana ya no te la quitan",
-    "completedStub": "Historia de la semana · vivida"
+    "completedStub": "Historia de la semana · vivida",
+    "mood": {
+      "vanish": "Alguien que desaparece un día",
+      "gather": "Alguien que junta a todos",
+      "dare": "Alguien que por fin lo hace",
+      "vanishShort": "Desaparecer",
+      "gatherShort": "Juntar",
+      "dareShort": "Por fin"
+    },
+    "moodTitle": "¿Quién serás esta semana?",
+    "moodChange": "← Hoy soy otra persona",
+    "episodeTitle": "Aquel en el que {ending}",
+    "endingLabel": "Ponle nombre: aquel en el que…",
+    "endingPlaceholder": "el agua estaba helada",
+    "episodeLabel": "Este episodio",
+    "saveFailed": "No se guardó. Inténtalo otra vez."
   },
   "wishes": {
     "title": "Wishlist",
@@ -533,7 +548,8 @@
     "photoRemove": "Quitar",
     "photoSaving": "Subiendo…",
     "photoFailed": "no funcionó",
-    "photoTooLarge": "demasiado grande, máx. 8 MB"
+    "photoTooLarge": "demasiado grande, máx. 8 MB",
+    "episode": "Episodio {n}"
   },
   "year": {
     "kicker": "Año {year}",

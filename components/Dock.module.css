@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: var(--ryk-space-1);
-  background: var(--ryk-white);
+  background: var(--ryk-grey-surface);
   padding: 5px;
   border-radius: var(--ryk-radius-dock-pill);
   box-shadow: var(--ryk-shadow-dock);

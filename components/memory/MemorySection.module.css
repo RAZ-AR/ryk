@@ -35,16 +35,76 @@
   margin-top: 10px;
 }
 
-/* Сетка 2×N — как в хендоффе. */
-/* Плёнка: кадры встык, как настоящая — без промежутков между ними. */
-.film {
-  display: flex;
-  flex-direction: column;
-  margin-top: var(--ryk-space-5);
+/* Полка серий: две колонки обложек, раскрытая — во всю ширину. */
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ryk-space-3);
+  margin: var(--ryk-space-5) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.film > * + * {
-  border-top: none;
+.openItem {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-3);
+}
+
+.episode {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ryk-space-6);
+  width: 100%;
+  min-height: 170px;
+  height: 100%;
+  padding: var(--ryk-space-4);
+  border-radius: var(--ryk-radius-card);
+  background: var(--ryk-night);
+  color: var(--ryk-lime);
+  text-align: left;
+  transition: border-radius 320ms var(--ryk-spring);
+}
+
+.episode:active {
+  border-radius: 56px var(--ryk-radius-card);
+}
+
+.episode:focus-visible {
+  outline: 2px solid var(--ryk-ink);
+  outline-offset: 3px;
+}
+
+.episode[data-tint="1"] {
+  background: var(--ryk-coral);
+  color: var(--ryk-ink);
+}
+
+.episode[data-tint="2"] {
+  background: var(--ryk-lime);
+  color: var(--ryk-ink);
+}
+
+.episode[data-tint="3"] {
+  background: var(--ryk-orchid);
+  color: var(--ryk-ink);
+}
+
+.episodeNo {
+  font-family: var(--ryk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.episodeName {
+  font-family: var(--ryk-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
 }
 
 .empty {
