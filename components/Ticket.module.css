@@ -31,7 +31,7 @@
 }
 
 .neutral[data-tint="3"] {
-  background: var(--ryk-grey);
+  background: var(--ryk-pool);
 }
 
 /* История недели и кандидаты — негатив: самое важное печатается заливкой. */
