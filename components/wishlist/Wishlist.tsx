@@ -8,6 +8,7 @@ import { CITIES } from "@/lib/cities";
 import { CURRENCIES, convert, roundNice } from "@/lib/money";
 import { Select } from "@/components/Select";
 import { useMoney } from "@/components/money/usePrice";
+import { printHash } from "@/lib/ui/print";
 import { addWish, analyzeWish, realizeWish } from "@/app/actions/wishes";
 import type { LifeCategory, WishStatus } from "@/generated/prisma/enums";
 import type { StructuredWish } from "@/lib/ai/structureWish";
@@ -250,6 +251,7 @@ export function Wishlist({
             return (
               <div
                 key={w.id}
+                data-tint={printHash(w.text) % 4}
                 className={[
                   styles.row,
                   done && styles.rowDone,

@@ -1,5 +1,8 @@
 import { DEFAULT_CITY, findCity, localDate } from "@/lib/cities";
 import { seasonOf, type Season } from "@/lib/engine/dailyJoy";
+import en from "@/messages/en.json";
+import es from "@/messages/es.json";
+import ru from "@/messages/ru.json";
 
 /*
  * Деньги и место человека (ADR-020).
@@ -77,4 +80,19 @@ export function displayCurrency(p: Place, now: Date = new Date()): Currency {
 /** Сезон в городе, где человек сейчас (пилот — северное полушарие). */
 export function seasonHere(city: string | null, now: Date = new Date()): Season {
   return seasonOf(localDate(findCity(city) ?? DEFAULT_CITY, now).iso);
+}
+
+const LABELS: Record<string, Record<string, string>> = { ru: ru.money, en: en.money, es: es.money };
+const TAGS: Record<string, string> = { ru: "ru-RU", en: "en-US", es: "es-ES" };
+
+/**
+ * Сумма для текстов вне интерфейса (бот, открытка): «2 200 дин», «2,200 RSD».
+ * Подписи валют — те же, что в messages/*.json, чтобы бот и экран не спорили.
+ */
+export function formatMoney(amount: number, currency: string, locale: string): string {
+  const l = locale.toLowerCase();
+  const labels = LABELS[l] ?? LABELS.ru;
+  if (amount === 0) return labels.free;
+  const n = new Intl.NumberFormat(TAGS[l] ?? TAGS.ru).format(amount);
+  return `${n} ${asCurrency(currency) ? labels[currency] : currency}`;
 }

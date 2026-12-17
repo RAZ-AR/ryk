@@ -24,6 +24,11 @@ describe("parseExperienceInput", () => {
     expect(res.value.sponsored).toBe(false);
   });
 
+  it("валюта по городу события, если куратор её не указал", () => {
+    const res = parseExperienceInput(form({ ...VALID, city: "Ереван" }));
+    expect(res.ok && res.value.currency).toBe("AMD");
+  });
+
   it("отклоняет пустое название и чужую категорию", () => {
     const res = parseExperienceInput(form({ title: "  ", category: "SHOPPING" }));
     expect(res.ok).toBe(false);

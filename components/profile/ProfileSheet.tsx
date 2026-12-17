@@ -177,7 +177,12 @@ export function ProfileSheet({
             />
           </label>
           <label className={styles.field}>
-            <span className={styles.label}>{t("budgetLabel")}</span>
+            {/* Число без валюты читается как угодно: подписываем ту, в которой оно считается. */}
+            <span className={styles.label}>
+              {t("budgetLabel")} ·{" "}
+              {currency ||
+                budgetCurrency({ city, currency: null, awayCity: null, awayUntil: null })}
+            </span>
             <Input
               inputMode="numeric"
               placeholder={t("budgetAny")}

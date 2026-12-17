@@ -7,6 +7,7 @@ import { setExperienceArchived } from "@/app/actions/concierge";
 import { Button } from "@/components/Button";
 import { SvcLabel } from "@/components/SvcLabel";
 import { intlTag } from "@/lib/i18n/locale";
+import { formatMoney } from "@/lib/money";
 import styles from "./Concierge.module.css";
 
 export type ExperienceRow = {
@@ -75,11 +76,7 @@ export function ExperienceList({ items }: { items: ExperienceRow[] }) {
                   it.city,
                   it.location,
                   formatDate(it.startTime),
-                  it.price == null
-                    ? null
-                    : it.price === 0
-                      ? t("free")
-                      : `${it.price} ${it.currency}`,
+                  it.price == null ? null : formatMoney(it.price, it.currency, locale),
                 ]
                   .filter(Boolean)
                   .join(" · ")}

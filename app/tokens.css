@@ -22,7 +22,7 @@
   --tk-ink-press: #08485c;
   --tk-ink-2: #174a63;
   --tk-ink-muted: #355e75;
-  --tk-ink-faint: #355e75;
+  --tk-ink-faint: #4c7188; /* подсказки в полях: 4.8:1, заметно тише введённого */
   --tk-ink-disabled: #6f91ad;
   --tk-ink-line: rgba(11, 50, 71, 0.16);
   --tk-ink-wash: rgba(11, 50, 71, 0.07);

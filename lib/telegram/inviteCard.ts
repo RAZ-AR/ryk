@@ -1,4 +1,5 @@
 import type { Locale } from "@/generated/prisma/enums";
+import { formatMoney } from "@/lib/money";
 
 /*
  * Текст приглашения для инлайн-карточки Telegram (switchInlineQuery).
@@ -75,12 +76,6 @@ const NO_DATE: Record<Locale, string> = {
   ES: "fecha aún sin definir",
 };
 
-const FREE_LABEL: Record<Locale, string> = {
-  RU: "бесплатно",
-  EN: "free",
-  ES: "gratis",
-};
-
 function formatDate(iso: string | null, locale: Locale): string {
   if (!iso) return NO_DATE[locale];
   const date = new Date(`${iso}T12:00:00.000Z`);
@@ -118,7 +113,7 @@ export function buildInviteCard(
   const place = isCompanion && story.location ? ` · ${story.location}` : "";
   const price =
     isCompanion && story.price != null
-      ? ` · ${story.price === 0 ? FREE_LABEL[locale] : `${story.price} ${story.currency}`}`
+      ? ` · ${formatMoney(story.price, story.currency, locale)}`
       : "";
 
   const body = TEMPLATES[locale][role]

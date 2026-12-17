@@ -119,7 +119,7 @@ export function ExperienceForm({ defaultCity }: { defaultCity: string }) {
         </label>
         <label className={styles.field}>
           <span className={styles.label}>{t("currencyLabel")}</span>
-          <Input name="currency" defaultValue="RSD" maxLength={8} />
+          <Input name="currency" placeholder={t("currencyAuto")} maxLength={8} />
         </label>
       </div>
 

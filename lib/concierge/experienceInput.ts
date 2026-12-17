@@ -1,4 +1,5 @@
 import type { ExperienceKind, LifeCategory } from "@/generated/prisma/enums";
+import { findCity } from "@/lib/cities";
 import {
   buildTranslations,
   type ExperienceTranslation,
@@ -150,7 +151,11 @@ export function parseExperienceInput(form: FormData): ParseResult {
 
   if (errors.length > 0) return { ok: false, errors };
 
-  const currency = str(form.get("currency"), 8).toUpperCase() || "RSD";
+  // Не указана — валюта города события; незнакомый город — динары, как каталог.
+  const currency =
+    str(form.get("currency"), 8).toUpperCase() ||
+    findCity(str(form.get("city"), 80))?.country.currency ||
+    "RSD";
 
   return {
     ok: true,

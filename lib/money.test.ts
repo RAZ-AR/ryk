@@ -4,6 +4,7 @@ import {
   convert,
   currentCity,
   displayCurrency,
+  formatMoney,
   roundNice,
   seasonHere,
   type Place,
@@ -67,5 +68,14 @@ describe("где человек и в какой валюте", () => {
   it("сезон по местной дате", () => {
     expect(seasonHere("Белград", now)).toBe("winter");
     expect(seasonHere("Ереван", new Date("2026-05-31T21:30:00Z"))).toBe("summer");
+  });
+});
+
+describe("formatMoney — для бота и открытки", () => {
+  it("подпись валюты и разряды по языку", () => {
+    expect(formatMoney(2200, "RSD", "RU")).toBe("2\u00a0200 дин");
+    expect(formatMoney(2200, "RSD", "en")).toBe("2,200 RSD");
+    expect(formatMoney(0, "AMD", "es")).toBe("gratis");
+    expect(formatMoney(5, "XYZ", "en")).toBe("5 XYZ");
   });
 });

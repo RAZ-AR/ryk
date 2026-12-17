@@ -39,6 +39,7 @@
 }
 
 .title {
+  font-family: var(--ryk-font-display);
   font-size: 33px;
   letter-spacing: -1px;
   line-height: 1.2;

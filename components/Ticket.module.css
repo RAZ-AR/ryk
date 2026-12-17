@@ -11,34 +11,38 @@
   overflow: clip;
 }
 
-/* Идея — цветная карточка; цвет выбирается по заголовку (data-tint) и не меняется. */
+/*
+ * Идея — цветная карточка; цвет выбирается по заголовку (data-tint) и не меняется.
+ * История недели и кандидаты — та же карточка, что в ленте: одна вещь выглядит
+ * одинаково везде. Вес им даёт тень, а не другой материал.
+ */
 .neutral {
   composes: paper from "./surface.module.css";
   --ryk-text-muted: var(--tk-ink-2);
   background: var(--ryk-white);
 }
 
-.neutral[data-tint="0"] {
+.pink {
+  composes: paper from "./surface.module.css";
+  --ryk-text-muted: var(--tk-ink-2);
+  background: var(--ryk-white);
+  box-shadow: var(--ryk-shadow-ticket);
+}
+
+[data-tint="0"]:is(.neutral, .pink) {
   background: var(--ryk-orchid);
 }
 
-.neutral[data-tint="1"] {
+[data-tint="1"]:is(.neutral, .pink) {
   background: var(--ryk-coral);
 }
 
-.neutral[data-tint="2"] {
+[data-tint="2"]:is(.neutral, .pink) {
   background: var(--ryk-lime);
 }
 
-.neutral[data-tint="3"] {
+[data-tint="3"]:is(.neutral, .pink) {
   background: var(--ryk-pool);
-}
-
-/* История недели и кандидаты — негатив: самое важное печатается заливкой. */
-.pink {
-  composes: paper onFoil from "./surface.module.css";
-  background: var(--ryk-fill-ink);
-  box-shadow: var(--ryk-shadow-ticket);
 }
 
 /* Приглашение — бумага с контуром: тише идеи. */

@@ -1,16 +1,13 @@
+/* Как поле профиля: подпись над выбором, выбор на всю ширину. */
 .away {
   display: flex;
-  align-items: center;
-  gap: var(--ryk-space-2);
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
+  margin-block: var(--ryk-space-4);
 }
 
 .label {
   font-family: var(--ryk-font-ui);
   font-size: 13px;
   color: var(--ryk-text-secondary);
-}
-
-.select {
-  width: auto;
 }

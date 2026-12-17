@@ -1,5 +1,6 @@
 import type { ExperienceKind, LifeCategory } from "@/generated/prisma/enums";
 import type { CurrencyCode } from "@/lib/cities";
+import { convert, roundNice, type Currency } from "@/lib/money";
 
 /** Порядок категорий в сетке онбординга (совпадает с хендоффом). */
 export const ONBOARDING_CATEGORIES: ReadonlyArray<{ id: LifeCategory; num: string }> = [
@@ -64,11 +65,15 @@ export const ONBOARDING_WINDOWS = [
   "WEEKEND_EVENING",
 ] as const;
 
-/**
- * Бюджет на историю в валюте города. Для незнакомого города — динары, как
- * было до валют: каталог пока сербский, и сравнивать бюджет не с чем.
- */
-export const ONBOARDING_BUDGET: Record<CurrencyCode, { low: number; mid: number }> = {
-  RSD: { low: 1500, mid: 4000 },
-  AMD: { low: 5000, mid: 15000 },
+/** Бюджет на историю: в валюте пилотных стран; в остальных — пересчёт (inCurrency). */
+export const ONBOARDING_BUDGET: Record<"low" | "mid", Record<CurrencyCode, number>> = {
+  low: { RSD: 1500, AMD: 5000 },
+  mid: { RSD: 4000, AMD: 15000 },
 };
+
+/** Сумма идеи или бюджета в валюте человека: своя у пилотных стран, иначе пересчёт из динаров. */
+export function inCurrency(byCountry: Record<CurrencyCode, number>, currency: Currency): number {
+  const own = (byCountry as Record<string, number>)[currency];
+  if (own != null) return own;
+  return byCountry.RSD === 0 ? 0 : roundNice(convert(byCountry.RSD, "RSD", currency));
+}

@@ -82,10 +82,9 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
     typeof input.budgetMax === "number" && input.budgetMax > 0 ? Math.round(input.budgetMax) : null;
   // Знакомый город — каноническим именем, как в каталоге; незнакомый — как ввели.
   const city = canonicalCity(input.city, 120);
-  // Для незнакомого города онбординг показывал суммы в динарах — так и
-  // запоминаем, иначе бюджет посчитался бы в евро (lib/money.ts).
+  // Валюта не хранится: она по городу (lib/money.ts), онбординг показывал суммы в ней же.
   const known = findCity(city);
-  const currency = known ? null : "RSD";
+  const ownCurrency = known?.country.currency ?? "EUR";
 
   const mainBarrier =
     input.mainBarrier && BARRIERS.includes(input.mainBarrier) ? input.mainBarrier : null;
@@ -140,10 +139,8 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
    * и два последовательных похода к модели удваивали это ожидание.
    */
   const [momentStructured, postponedStructured] = await Promise.all([
-    goodMoment
-      ? structureWish(goodMoment, known?.country.currency ?? "RSD").catch(() => null)
-      : null,
-    postponed ? structureWish(postponed, known?.country.currency ?? "RSD").catch(() => null) : null,
+    goodMoment ? structureWish(goodMoment, ownCurrency).catch(() => null) : null,
+    postponed ? structureWish(postponed, ownCurrency).catch(() => null) : null,
   ]);
 
   // Рассказанный хороший момент — самый честный сигнал вкуса из всего
@@ -200,7 +197,7 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
             text: postponed,
             category: postponedStructured?.category ?? null,
             budget: postponedStructured?.budget ?? null,
-            currency: postponedStructured?.budget ? (known?.country.currency ?? "RSD") : null,
+            currency: postponedStructured?.budget ? ownCurrency : null,
             status: postponedStructured?.timing ?? "SOMEDAY",
           },
         });
@@ -217,7 +214,7 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
           goodMoment,
           joyTraits,
           displayName,
-          ...(city ? { city, currency } : {}),
+          ...(city ? { city } : {}),
           onboardingState: "DONE",
         },
       });

@@ -23,7 +23,6 @@ export function AwayPicker({ home, away }: { home: string | null; away: string |
     <label className={styles.away}>
       <span className={styles.label}>{t("awayLabel")}</span>
       <Select
-        className={styles.select}
         value={findCity(away)?.id ?? ""}
         disabled={saving}
         onChange={(e) => {
