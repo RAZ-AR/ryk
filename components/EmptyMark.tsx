@@ -12,7 +12,7 @@ import styles from "./EmptyMark.module.css";
 export function EmptyMark() {
   return (
     <div className={styles.mark}>
-      <PrintArt seed="empty" shape="glow" ratio={1} cols={32} faint />
+      <PrintArt seed="empty" shape="glow" ratio={1} faint />
     </div>
   );
 }

@@ -30,7 +30,9 @@ export async function selectStory(experienceId: string): Promise<SelectResult> {
   // Историей недели можно сделать не только один из трёх кандидатов, но и любое
   // событие из ленты на главном. Проверка остаётся, но по существу: событие
   // должно быть живым — не снято куратором и дата не прошла.
-  const candidate = view.candidates.find((c) => c.experienceId === experienceId);
+  const candidate = [...view.candidates, ...Object.values(view.moods ?? {}).flat()].find(
+    (c) => c.experienceId === experienceId,
+  );
   const fromCatalog = candidate
     ? null
     : await prisma.experience.findFirst({

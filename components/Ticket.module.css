@@ -11,11 +11,27 @@
   overflow: clip;
 }
 
-/* Идея — поднятая бумага с тенью: карточки в ленте отделены друг от друга. */
+/* Идея — цветная карточка; цвет выбирается по заголовку (data-tint) и не меняется. */
 .neutral {
   composes: paper from "./surface.module.css";
+  --ryk-text-muted: var(--tk-ink-2);
   background: var(--ryk-white);
-  box-shadow: var(--ryk-shadow-ticket);
+}
+
+.neutral[data-tint="0"] {
+  background: var(--ryk-orchid);
+}
+
+.neutral[data-tint="1"] {
+  background: var(--ryk-coral);
+}
+
+.neutral[data-tint="2"] {
+  background: var(--ryk-lime);
+}
+
+.neutral[data-tint="3"] {
+  background: var(--ryk-grey);
 }
 
 /* История недели и кандидаты — негатив: самое важное печатается заливкой. */
@@ -97,11 +113,11 @@
 .title {
   margin-top: var(--ryk-space-2);
   font-family: var(--ryk-font-display);
-  font-weight: 500;
+  font-weight: 800;
   /* Кегль от ширины карточки: в ленте и в колоде заголовок помещается целиком. */
   font-size: clamp(24px, 9cqi, 32px);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: break-word;
   color: var(--ryk-ink);

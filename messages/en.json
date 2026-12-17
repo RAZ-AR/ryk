@@ -22,14 +22,14 @@
     "oneByOne": "One by one →",
     "welcomeLine": "and we'll pick the week's story together",
     "welcomeAction": "To the week's story →",
-    "feedEmpty": "You've seen everything for now. More shows up as the curator adds it.",
+    "feedEmpty": "That’s all. Go live. More tomorrow.",
     "noDate": "no date",
     "open": "Open",
     "close": "Close",
     "weekKicker": "Your week",
     "weekDone": "Week lived",
     "weekQuiet": "A quiet week",
-    "chooseTitle": "Choose your story of the week",
+    "chooseTitle": "Who will you be this week?",
     "chooseLine": "{count} ideas waiting — pick one.",
     "commitLine": "Story chosen. Now pick the day.",
     "committedWith": "Going with {who}",
@@ -80,8 +80,8 @@
     "title": "Feed",
     "hint": "Swipe right if it appeals, left if it doesn't. Likes land in your wishes.",
     "counter": "{current} of {total}",
-    "yes": "Interested",
-    "no": "Not for me",
+    "yes": "That’s me",
+    "no": "Not in this life",
     "verdictYes": "Interested",
     "verdictNo": "Pass",
     "emptyTitle": "You've seen everything for now.",
@@ -196,7 +196,7 @@
       "FRESH": "fresh for you"
     },
     "checkinKicker": "Check-in",
-    "checkinTitle": "This moment is yours now.",
+    "checkinTitle": "How did it end?",
     "checkinQuestion": "{story} — did it happen?",
     "done": "Done ✓",
     "moved": "Postponed",
@@ -212,7 +212,22 @@
     "savingMemory": "Saving…",
     "completedKicker": "Story lived",
     "completedNote": "this week can't be taken away",
-    "completedStub": "Week's story · lived"
+    "completedStub": "Week's story · lived",
+    "mood": {
+      "vanish": "Someone who vanishes for a day",
+      "gather": "Someone who gathers everyone",
+      "dare": "Someone who finally does it",
+      "vanishShort": "Vanish",
+      "gatherShort": "Gather",
+      "dareShort": "Finally"
+    },
+    "moodTitle": "Who will you be this week?",
+    "moodChange": "← I’m someone else today",
+    "episodeTitle": "The one where {ending}",
+    "endingLabel": "Name the episode: the one where…",
+    "endingPlaceholder": "the water was freezing",
+    "episodeLabel": "This episode",
+    "saveFailed": "Didn’t save. Try again."
   },
   "wishes": {
     "title": "Wishlist",
@@ -533,7 +548,8 @@
     "photoRemove": "Remove",
     "photoSaving": "Uploading…",
     "photoFailed": "didn't work",
-    "photoTooLarge": "too large, 8 MB max"
+    "photoTooLarge": "too large, 8 MB max",
+    "episode": "Episode {n}"
   },
   "year": {
     "kicker": "Year {year}",

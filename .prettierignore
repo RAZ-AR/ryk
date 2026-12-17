@@ -10,3 +10,6 @@ design_handoff_ryk
 # Сгенерированный клиент Prisma и справочники, установленные CLI.
 generated
 .agents
+
+# Прототип со встроенным звуком (base64): prettier на нём не сходится.
+design/ryk-live

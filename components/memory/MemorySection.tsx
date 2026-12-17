@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { MemoryView } from "@/lib/engine/weekly";
 import type { YearView } from "@/lib/engine/year";
@@ -12,13 +13,11 @@ import styles from "./MemorySection.module.css";
 /*
  * «Было» — всё прожитое: архив впечатлений (PRD 5.9) и сводка года над ним.
  *
- * Архив — проявленная плёнка, а не сетка превью. Сетка читается как
- * коллекция, которую хочется пополнять: пустые ячейки просят себя
- * заполнить, а это счёт и давление. Плёнка идёт сверху вниз, по одному
- * кадру, и просто заканчивается там, где закончилась.
+ * Архив — полка серий (ADR-018): каждая неделя — цветная обложка с номером
+ * и названием. Пустых ячеек нет: полка заканчивается там, где закончились
+ * серии. Нажатие на обложку раскрывает кадр с фото и заметкой.
  *
- * Перенесённые недели — такие же кадры, только тише: «незавершённые
- * желания без чувства вины».
+ * Перенесённая неделя — тоже серия, без вины.
  */
 
 export function MemorySection({
@@ -34,6 +33,7 @@ export function MemorySection({
   const tWeek = useTranslations("week");
 
   const lived = memories.filter((m) => !m.deferred).length;
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <div className={styles.wrap}>
@@ -54,32 +54,49 @@ export function MemorySection({
           <p>{t("empty")}</p>
         </div>
       ) : (
-        <div className={styles.film}>
-          {memories.map((m) => {
+        <ul className={styles.shelf}>
+          {memories.map((m, i) => {
             // Неделя как «26.07» — год в кадре лишний шум.
             const d = new Date(`${m.weekLabel}T12:00:00.000Z`);
             const week = `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+            const name = m.deferred ? t("deferredCard") : (m.note ?? m.title);
+            const open = openId === m.id;
 
             return (
-              <FilmFrame
-                key={m.id}
-                id={m.id}
-                date={week}
-                title={m.deferred ? t("deferredCard") : m.title}
-                note={m.note}
-                footnote={
-                  m.deferred
-                    ? t("willReturn")
-                    : (m.companion ?? (m.emotion ? tWeek(`emotion.${m.emotion}`) : t("alone")))
-                }
-                category={m.category}
-                photo={m.photo}
-                deferred={m.deferred}
-                canAttachPhoto={canAttachPhoto}
-              />
+              <li key={m.id} className={open ? styles.openItem : undefined}>
+                <button
+                  type="button"
+                  className={styles.episode}
+                  data-tint={(memories.length - i) % 4}
+                  aria-expanded={open}
+                  onClick={() => setOpenId(open ? null : m.id)}
+                >
+                  <span className={styles.episodeNo}>
+                    {t("episode", { n: memories.length - i })} · {week}
+                  </span>
+                  <span className={styles.episodeName}>{name}</span>
+                </button>
+                {open && (
+                  <FilmFrame
+                    id={m.id}
+                    date={week}
+                    title={m.deferred ? t("deferredCard") : m.title}
+                    note={m.note}
+                    footnote={
+                      m.deferred
+                        ? t("willReturn")
+                        : (m.companion ?? (m.emotion ? tWeek(`emotion.${m.emotion}`) : t("alone")))
+                    }
+                    category={m.category}
+                    photo={m.photo}
+                    deferred={m.deferred}
+                    canAttachPhoto={canAttachPhoto}
+                  />
+                )}
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </div>
   );

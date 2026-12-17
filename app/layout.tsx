@@ -1,38 +1,27 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Onest, Playfair_Display } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TelegramChrome } from "@/components/TelegramChrome";
 import "./globals.css";
 
 /*
- * Гарнитуры v3 «Одна краска» (ryk_docs/17-design-system.md §4, ADR-017).
- * Кириллица обязательна: интерфейс en / ru / es.
- *
- * Inter Tight — гротеск интерфейса и заголовков, переменная насыщенность.
- * Source Serif 4 — только курсив: вторая строка заголовка и «голос»
- * карточки; ось opsz даёт контрастный рисунок на крупном кегле.
- * IBM Plex Mono — подписи капсом, цены, время.
+ * Гарнитуры v4 «Live» (ryk_docs/17-design-system.md, ADR-018). Все с кириллицей.
+ * У Playfair грузим только жирный курсив: в интерфейсе он нужен лишь заголовкам.
  */
+const text = Onest({ variable: "--font-text", subsets: ["latin", "cyrillic"], display: "swap" });
 
-const grotesk = Inter_Tight({
-  variable: "--font-grotesk",
+const display = Playfair_Display({
+  variable: "--font-display",
   subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
-
-const serif = Source_Serif_4({
-  variable: "--font-serif",
-  subsets: ["latin", "cyrillic"],
+  weight: ["800", "900"],
   style: ["italic"],
-  axes: ["opsz"],
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -46,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title"), description: t("description") };
 }
 
-const fontVariables = [grotesk.variable, serif.variable, plexMono.variable].join(" ");
+const fontVariables = [text.variable, display.variable, mono.variable].join(" ");
 
 export default async function RootLayout({
   children,

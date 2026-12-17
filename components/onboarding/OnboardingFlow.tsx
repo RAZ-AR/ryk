@@ -281,7 +281,7 @@ export function OnboardingFlow({
             <span>MMXXVI</span>
           </SvcLabel>
           <Image
-            src="/ryk-logo-blue.svg"
+            src="/ryk-logo-plum.svg"
             alt="Ryk"
             width={406}
             height={271}
