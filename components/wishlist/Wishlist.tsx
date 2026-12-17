@@ -30,7 +30,9 @@ type Timing = "SOON" | "THIS_MONTH" | "SOMEDAY";
 export function Wishlist({
   wishes,
   onOpenWeek,
+  onGather,
 }: {
+  onGather: () => void;
   wishes: WishView[];
   /** Желание уже стало историей недели — «сделано» ведёт в чек-ин туда. */
   onOpenWeek: () => void;
@@ -252,6 +254,9 @@ export function Wishlist({
       <div className={styles.addBtn}>
         <Button variant="primary" onClick={() => setMode("add")}>
           {t("add")}
+        </Button>
+        <Button variant="secondary" onClick={onGather}>
+          {t("gather")}
         </Button>
       </div>
 

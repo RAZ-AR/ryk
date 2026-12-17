@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { respondInvite } from "@/app/actions/invites";
 import { Button } from "@/components/Button";
 import { SvcLabel } from "@/components/SvcLabel";
+import { VoiceCard } from "@/components/voice/VoiceCard";
 import styles from "./InviteSheet.module.css";
 
 export type InviteView = {
@@ -54,41 +55,43 @@ export function InviteSheet({ invites, onClose }: { invites: InviteView[]; onClo
         <ul className={styles.list}>
           {invites.map((invite) => (
             <li key={invite.id} className={styles.card}>
-              <SvcLabel tone="pink">
-                {invite.role === "COMPANION" ? t("roleCompanion") : t("roleWitness")}
-              </SvcLabel>
+              <VoiceCard inviteId={invite.id} from={invite.inviterName}>
+                <SvcLabel tone="pink">
+                  {invite.role === "COMPANION" ? t("roleCompanion") : t("roleWitness")}
+                </SvcLabel>
 
-              <p className={styles.from}>
-                {t("from")}{" "}
-                <span className={styles.who}>
-                  {invite.inviterName}
-                  {invite.inviterUsername ? ` (@${invite.inviterUsername})` : ""}
-                </span>
-              </p>
+                <p className={styles.from}>
+                  {t("from")}{" "}
+                  <span className={styles.who}>
+                    {invite.inviterName}
+                    {invite.inviterUsername ? ` (@${invite.inviterUsername})` : ""}
+                  </span>
+                </p>
 
-              <div className={styles.storyTitle}>{invite.storyTitle}</div>
+                <div className={styles.storyTitle}>{invite.storyTitle}</div>
 
-              <div className={styles.meta}>
-                {[
-                  dateLabel(invite.plannedFor),
-                  invite.role === "COMPANION" ? invite.location : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </div>
+                <div className={styles.meta}>
+                  {[
+                    dateLabel(invite.plannedFor),
+                    invite.role === "COMPANION" ? invite.location : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </div>
 
-              <div className={styles.actions}>
-                <Button
-                  variant="secondary"
-                  disabled={pending}
-                  onClick={() => respond(invite.id, false)}
-                >
-                  {t("decline")}
-                </Button>
-                <Button disabled={pending} onClick={() => respond(invite.id, true)}>
-                  {pending ? t("responding") : t("accept")}
-                </Button>
-              </div>
+                <div className={styles.actions}>
+                  <Button
+                    variant="secondary"
+                    disabled={pending}
+                    onClick={() => respond(invite.id, false)}
+                  >
+                    {t("decline")}
+                  </Button>
+                  <Button disabled={pending} onClick={() => respond(invite.id, true)}>
+                    {pending ? t("responding") : t("accept")}
+                  </Button>
+                </div>
+              </VoiceCard>
             </li>
           ))}
         </ul>

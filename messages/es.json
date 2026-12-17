@@ -3,7 +3,8 @@
     "now": "Ahora",
     "wish": "Quiero",
     "past": "Vivido",
-    "aria": "Navegación principal"
+    "aria": "Navegación principal",
+    "radio": "Radio"
   },
   "app": {
     "promise": "Una historia real cada semana",
@@ -272,7 +273,8 @@
       "5": "vie",
       "6": "sáb",
       "7": "dom"
-    }
+    },
+    "gather": "Montemos algo"
   },
   "categories": {
     "NATURE": "Naturaleza",
@@ -704,5 +706,65 @@
     "kindWord": "Dile algo amable a un dependiente o a un conductor",
     "smallGallery": "Entra de paso en una pequeña galería o librería",
     "feetInWater": "Mete los pies en el agua: un río, un lago, una fuente"
+  },
+  "voice": {
+    "listening": "Escuchando…",
+    "saving": "Guardando…",
+    "saved": "Voz grabada",
+    "record": "Grabar un audio",
+    "stop": "Parar",
+    "remove": "Borrar",
+    "denied": "Hace falta acceso al micrófono",
+    "error": "No ha salido. Inténtalo otra vez",
+    "INVITE": {
+      "title": "Invita con tu voz",
+      "hint": "15 segundos en la postal. Solo la oirá quien invites"
+    },
+    "STORY": {
+      "title": "Cuenta cómo fue",
+      "hint": "15 segundos en la radio. Lo oirán los amigos con los que saliste"
+    },
+    "postcardTitle": "{name} te quiere decir algo",
+    "postcardHint": "Escucha hasta el final para ver el plan",
+    "postcardSkip": "Ver sin sonido",
+    "listen": "Escuchar",
+    "pause": "Pausa",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "onAir": "● En el aire",
+    "you": "Tú",
+    "friend": "Alguien",
+    "untitled": "Una buena semana",
+    "want": "✋ Quiero eso",
+    "wanted": "Ya está en tus deseos",
+    "again": "Escuchar desde el principio",
+    "endTitle": "Eso es todo por hoy.",
+    "endLead": "Ellos vivieron. Te toca.",
+    "endAction": "Me voy a vivir",
+    "emptyTitle": "Silencio en la radio.",
+    "emptyLead": "Vive una historia y cuéntala en voz alta. O invita a alguien: sus historias aparecerán aquí.",
+    "radioLoading": "Sintonizando…",
+    "radioError": "La radio no cargó. Inténtalo otra vez"
+  },
+  "gathering": {
+    "kicker": "Montemos algo",
+    "close": "Cerrar",
+    "createTitle": "¿Qué hacemos?",
+    "what": "Qué",
+    "whatPlaceholder": "Un picnic",
+    "where": "Dónde",
+    "wherePlaceholder": "Košutnjak, junto a la fuente",
+    "bring": "Quién trae qué, una por línea",
+    "defaultItems": "Manta\nComida\nVino\nAltavoz y mal gusto",
+    "create": "Juntar gente",
+    "failed": "No ha salido. Inténtalo otra vez",
+    "taken": "Alguien se adelantó",
+    "missing": "Este plan ya no existe",
+    "loading": "Abriendo…",
+    "by": "de {name}",
+    "mine": "lo llevo yo",
+    "free": "libre",
+    "share": "Enviar a un chat",
+    "shareText": "Montemos algo: {title}. Elige qué traes"
   }
 }

@@ -1,6 +1,9 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { GatheringSheet } from "@/components/gathering/GatheringSheet";
+import { RadioSection } from "@/components/voice/RadioSection";
+import { getStartParam } from "@/lib/telegram/webApp";
 import { useTranslations } from "next-intl";
 import { DiscoverSection } from "@/components/discover/DiscoverSection";
 import { HomeSection } from "@/components/home/HomeSection";
@@ -82,6 +85,16 @@ export function AppShell({
    */
   const [deckOpen, setDeckOpen] = useState(false);
 
+  /** «Давай устроим»: "new" — создание, id — открытый сбор. */
+  const [gathering, setGathering] = useState<string | null>(null);
+  useEffect(() => {
+    const param = getStartParam();
+    if (!param?.startsWith("g_")) return;
+    // Параметр запуска известен только в браузере, поэтому не в useState.
+    const frame = requestAnimationFrame(() => setGathering(param.slice(2)));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // Пришли по ссылке — открываем приглашения сразу: человек за этим и пришёл,
   // прятать их за значком было бы издевательством.
   const openInvites = useCallback(() => setInvitesOpen(true), []);
@@ -89,6 +102,7 @@ export function AppShell({
   const labels: DockLabels = {
     now: nav("now"),
     wish: nav("wish"),
+    radio: nav("radio"),
     past: nav("past"),
   };
 
@@ -105,7 +119,13 @@ export function AppShell({
             onOpenDeck={() => setDeckOpen(true)}
           />
         ) : section === "wish" ? (
-          <Wishlist wishes={wishes} onOpenWeek={() => setWeekOpen(true)} />
+          <Wishlist
+            wishes={wishes}
+            onOpenWeek={() => setWeekOpen(true)}
+            onGather={() => setGathering("new")}
+          />
+        ) : section === "radio" ? (
+          <RadioSection onLive={() => setSection("now")} />
         ) : (
           <MemorySection memories={memories} year={year} canAttachPhoto={canAttachPhoto} />
         )}
@@ -142,6 +162,12 @@ export function AppShell({
         />
       )}
       {invitesOpen && <InviteSheet invites={invites} onClose={() => setInvitesOpen(false)} />}
+      {gathering && (
+        <GatheringSheet
+          id={gathering === "new" ? null : gathering}
+          onClose={() => setGathering(null)}
+        />
+      )}
       {weekOpen && (
         <div className={styles.overlay}>
           <button type="button" className={styles.overlayClose} onClick={() => setWeekOpen(false)}>

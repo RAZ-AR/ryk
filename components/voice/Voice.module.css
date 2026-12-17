@@ -1,0 +1,232 @@
+/* Голосовые: запись, открытка, радио (ADR-019). */
+.recorder {
+  composes: paper onFoil from "../surface.module.css";
+  display: flex;
+  align-items: center;
+  gap: var(--ryk-space-4);
+  margin-top: var(--ryk-space-5);
+  padding: var(--ryk-space-4);
+  border-radius: var(--ryk-radius-card);
+  background: var(--ryk-night);
+}
+
+.mic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ryk-coral);
+  color: var(--ryk-night);
+  transition: border-radius var(--ryk-duration-standard) var(--ryk-spring);
+}
+
+.mic[data-on="true"] {
+  border-radius: 20px;
+}
+
+.mic:disabled {
+  opacity: 0.5;
+}
+
+.mic:focus-visible {
+  outline: 2px solid var(--ryk-ink);
+  outline-offset: 3px;
+}
+
+.recorderText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.recorderText small {
+  font-size: 13px;
+  color: var(--ryk-text-muted);
+}
+
+.remove {
+  min-height: 32px;
+  margin-top: var(--ryk-space-1);
+  font-size: 13px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.postcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ryk-space-5);
+  padding: var(--ryk-space-6) var(--ryk-space-3) var(--ryk-space-2);
+  text-align: center;
+}
+
+.postcardTitle {
+  font-family: var(--ryk-font-display);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.postcardHint {
+  font-size: 14px;
+  color: var(--ryk-text-muted);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  background: var(--ryk-fill-ink);
+  color: var(--ryk-lime);
+  clip-path: polygon(
+    50% 0,
+    61% 7%,
+    75% 6%,
+    82% 18%,
+    94% 25%,
+    93% 39%,
+    100% 50%,
+    93% 61%,
+    94% 75%,
+    82% 82%,
+    75% 94%,
+    61% 93%,
+    50% 100%,
+    39% 93%,
+    25% 94%,
+    18% 82%,
+    6% 75%,
+    7% 61%,
+    0 50%,
+    7% 39%,
+    6% 25%,
+    18% 18%,
+    25% 6%,
+    39% 7%
+  );
+}
+
+.play[data-playing="true"] {
+  animation: turn 9s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.radio {
+  composes: paper onFoil from "../surface.module.css";
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-5);
+  padding: var(--ryk-space-5);
+  border-radius: var(--ryk-radius-ticket);
+  background: var(--ryk-night);
+}
+
+.radioNote {
+  color: var(--ryk-text-muted);
+}
+
+.radioHead {
+  display: flex;
+  justify-content: space-between;
+}
+
+.radioArt {
+  width: 150px;
+  transition: scale 500ms var(--ryk-spring);
+}
+
+.radioArt[data-playing="true"] {
+  scale: 1.08;
+}
+
+.radioTitle,
+.radioEnd {
+  margin-top: var(--ryk-space-2);
+  font-family: var(--ryk-font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.radioEnd {
+  font-size: 48px;
+  color: var(--ryk-lime);
+}
+
+.radioLead {
+  margin-top: var(--ryk-space-2);
+  color: var(--ryk-text-muted);
+}
+
+.reactions {
+  display: flex;
+  gap: var(--ryk-space-2);
+}
+
+.reaction {
+  min-height: 46px;
+  padding: 0 var(--ryk-space-4);
+  border-radius: var(--ryk-radius-pill);
+  background: var(--ryk-wash);
+  color: inherit;
+  font-family: var(--ryk-font-mono);
+  font-size: 14px;
+  transition:
+    translate 320ms var(--ryk-spring),
+    background var(--ryk-duration-micro) var(--ryk-ease);
+}
+
+.reaction[aria-pressed="true"] {
+  background: var(--ryk-fill-ink);
+  translate: 0 -3px;
+}
+
+.player {
+  display: flex;
+  gap: var(--ryk-space-2);
+}
+
+.player button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-radius: 24px;
+  background: var(--ryk-wash);
+  color: inherit;
+  transition: border-radius var(--ryk-duration-standard) var(--ryk-spring);
+}
+
+.player button:disabled {
+  opacity: 0.35;
+}
+
+.player .playerMain {
+  flex: 1.6;
+  background: var(--ryk-lime);
+  color: var(--ryk-night);
+}
+
+.player .playerMain:active {
+  border-radius: var(--ryk-radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play[data-playing="true"] {
+    animation: none;
+  }
+}

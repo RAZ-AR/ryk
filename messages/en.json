@@ -3,7 +3,8 @@
     "now": "Now",
     "wish": "Want",
     "past": "Lived",
-    "aria": "Main navigation"
+    "aria": "Main navigation",
+    "radio": "Radio"
   },
   "app": {
     "promise": "One real story every week",
@@ -272,7 +273,8 @@
       "5": "Fri",
       "6": "Sat",
       "7": "Sun"
-    }
+    },
+    "gather": "Let’s make a plan"
   },
   "categories": {
     "NATURE": "Nature",
@@ -704,5 +706,65 @@
     "kindWord": "Say something kind to a shop assistant or a driver",
     "smallGallery": "Drop into a small gallery or bookshop on your way",
     "feetInWater": "Dip your feet in water — a river, a lake, a fountain"
+  },
+  "voice": {
+    "listening": "Listening…",
+    "saving": "Saving…",
+    "saved": "Voice recorded",
+    "record": "Record a voice note",
+    "stop": "Stop recording",
+    "remove": "Delete",
+    "denied": "Microphone access is needed",
+    "error": "That didn’t work. Try again",
+    "INVITE": {
+      "title": "Invite with your voice",
+      "hint": "15 seconds on the postcard. Only the person you invite will hear it"
+    },
+    "STORY": {
+      "title": "Tell how it went",
+      "hint": "15 seconds on the radio. Friends you went out with will hear it"
+    },
+    "postcardTitle": "{name} has something to say",
+    "postcardHint": "Listen to the end to see what the plan is",
+    "postcardSkip": "Show without sound",
+    "listen": "Listen",
+    "pause": "Pause",
+    "prev": "Previous",
+    "next": "Next",
+    "onAir": "● On air",
+    "you": "You",
+    "friend": "A friend",
+    "untitled": "One good week",
+    "want": "✋ I want that",
+    "wanted": "It’s in your wishes now",
+    "again": "Play from the start",
+    "endTitle": "That’s all for today.",
+    "endLead": "They lived. Your turn.",
+    "endAction": "Off to live",
+    "emptyTitle": "Radio silence.",
+    "emptyLead": "Live a story and tell it out loud. Or invite a friend: their stories will show up here.",
+    "radioLoading": "Tuning in…",
+    "radioError": "The radio didn’t load. Try again"
+  },
+  "gathering": {
+    "kicker": "Let’s make a plan",
+    "close": "Close",
+    "createTitle": "What shall we do?",
+    "what": "What",
+    "whatPlaceholder": "A picnic",
+    "where": "Where",
+    "wherePlaceholder": "Košutnjak, by the fountain",
+    "bring": "Who brings what, one per line",
+    "defaultItems": "Blanket\nFood\nWine\nSpeaker and bad taste",
+    "create": "Gather people",
+    "failed": "That didn’t work. Try again",
+    "taken": "Someone got there first",
+    "missing": "This plan is gone",
+    "loading": "Opening…",
+    "by": "from {name}",
+    "mine": "I’ll bring it",
+    "free": "free",
+    "share": "Send to a chat",
+    "shareText": "Let’s do it: {title}. Pick what you’ll bring"
   }
 }

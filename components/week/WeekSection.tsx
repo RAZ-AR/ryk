@@ -24,6 +24,7 @@ import { RykNote } from "@/components/RykNote";
 import { SvcLabel } from "@/components/SvcLabel";
 import { Ticket } from "@/components/Ticket";
 import { MOODS, type Mood } from "@/lib/engine/moods";
+import { VoiceRecorder } from "@/components/voice/VoiceRecorder";
 import { CheckinView } from "./CheckinView";
 import { RescueView } from "./RescueView";
 import styles from "./WeekSection.module.css";
@@ -141,6 +142,7 @@ export function WeekSection({ view }: { view: WeeklyView }) {
             <HandNote size="large">«{memory.note}»</HandNote>
           </div>
         ) : null}
+        <VoiceRecorder kind="STORY" />
         <div className={styles.note}>
           <HandNote>{t("completedNote")}</HandNote>
         </div>
@@ -280,6 +282,8 @@ export function WeekSection({ view }: { view: WeeklyView }) {
             </a>
           </div>
         )}
+
+        <VoiceRecorder kind="INVITE" />
 
         {/* Вне Telegram (локальная разработка) SDK недоступен — кнопки
             скрыты, а не падают. В реальном Telegram к моменту, когда виден

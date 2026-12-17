@@ -161,6 +161,13 @@ export async function deleteAccount(): Promise<ProfileResult> {
       // Тянет за собой Memory, Invite и оставшиеся Intervention каскадом.
       prisma.weeklyStory.deleteMany({ where: { userId: session.userId } }),
       prisma.wish.deleteMany({ where: { userId: session.userId } }),
+      // Свои голосовые ушли каскадом с историями; реакции и сборы — отдельно.
+      prisma.voiceReaction.deleteMany({ where: { userId: session.userId } }),
+      prisma.gathering.deleteMany({ where: { ownerId: session.userId } }),
+      prisma.gatheringItem.updateMany({
+        where: { takenById: session.userId },
+        data: { takenById: null },
+      }),
       // Имя стираем вместе с остальным: «удалить» должно значить удалить.
       // Рассказанный момент и маленькие радости — тоже про человека.
       prisma.user.update({

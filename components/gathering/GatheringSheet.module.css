@@ -1,0 +1,101 @@
+/* «Давай устроим» — лаймовый лист (ADR-019). */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-4);
+  overflow-y: auto;
+  background: var(--ryk-lime);
+  color: var(--ryk-ink);
+  padding: calc(var(--ryk-screen-top) + var(--tg-safe-area-inset-top, 0px)) var(--ryk-screen-x)
+    calc(var(--ryk-space-8) + var(--tg-safe-area-inset-bottom, 0px));
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  min-height: 44px;
+  font-family: var(--ryk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--ryk-font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 12vw, 56px);
+  line-height: 0.96;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.meta,
+.note {
+  font-size: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-2);
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--ryk-space-3) var(--ryk-space-4);
+  border: 0;
+  border-radius: var(--ryk-radius-card);
+  background: var(--ryk-white);
+  color: var(--ryk-ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ryk-space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ryk-space-3);
+  width: 100%;
+  min-height: 58px;
+  padding: var(--ryk-space-2) var(--ryk-space-5);
+  border-radius: var(--ryk-radius-pill);
+  background: var(--ryk-white);
+  color: var(--ryk-ink);
+  text-align: left;
+  font-weight: 600;
+  transition: border-radius 320ms var(--ryk-spring);
+}
+
+.item[aria-pressed="true"] {
+  background: var(--ryk-fill-ink);
+  color: var(--ryk-btn-fg);
+  border-radius: 20px;
+}
+
+.item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.item small {
+  font-family: var(--ryk-font-mono);
+  font-weight: 400;
+  font-size: 12px;
+}
