@@ -183,11 +183,9 @@
     },
     "empty": "No fitting ideas this week yet.",
     "sponsored": "sponsored",
-    "priceFree": "free",
     "hours": "h",
     "minutes": "min",
     "km": "km",
-    "currencyRSD": "RSD",
     "why": {
       "FELT_GOOD": "it felt good last time — “{category}”",
       "LIKED_CATEGORY": "you like {category}",
@@ -243,7 +241,6 @@
     "budgetLabel": "Budget",
     "whenLabel": "When",
     "budgetUnknown": "any",
-    "budgetUnit": "RSD",
     "save": "Save to wishes",
     "saving": "Saving…",
     "cancel": "Cancel",
@@ -274,7 +271,10 @@
       "6": "Sat",
       "7": "Sun"
     },
-    "gather": "Let’s make a plan"
+    "gather": "Let’s make a plan",
+    "whereLabel": "Where",
+    "whereAny": "anywhere",
+    "currencyLabel": "Currency"
   },
   "categories": {
     "NATURE": "Nature",
@@ -358,7 +358,11 @@
     "deleteConfirmBody": "All stories, memories and wishes will be erased with no way back. This can't be undone.",
     "deleteConfirmYes": "Yes, delete everything",
     "deleteConfirmCancel": "Changed my mind",
-    "deleting": "Deleting…"
+    "deleting": "Deleting…",
+    "currencyLabel": "Currency",
+    "currencyAuto": "by city",
+    "awayLabel": "This week I am in",
+    "awayHome": "home"
   },
   "onboarding": {
     "welcome": {
@@ -370,7 +374,7 @@
       "skip": "I already have a profile"
     },
     "place": {
-      "step": "Onboarding 1/7",
+      "step": "Step 1 of 7",
       "title": "Where are you now?",
       "hint": "So we suggest things within reach: events, weather and holidays of your city.",
       "detected": "looks like you're here",
@@ -395,7 +399,7 @@
       "skip": "Skip"
     },
     "categories": {
-      "step": "Onboarding 2/7",
+      "step": "Step 2 of 7",
       "time": "≈ 6 min",
       "title": "What makes you feel alive?",
       "hint": "Pick everything that resonates — just tap.",
@@ -405,7 +409,7 @@
       "next": "Next →"
     },
     "swipe": {
-      "step": "Onboarding 3/7",
+      "step": "Step 3 of 7",
       "counter": "Idea {current}/{total}",
       "title": "Would you go?",
       "no": "Not for me",
@@ -477,7 +481,7 @@
       }
     },
     "params": {
-      "step": "Onboarding 7/7",
+      "step": "Step 7 of 7",
       "title": "Your week's boundaries",
       "budgetLabel": "Budget for a story",
       "budgetLow": "up to {amount}",
@@ -500,7 +504,7 @@
       "error": "Couldn't save. Check your connection and try again — everything you entered is still here."
     },
     "moment": {
-      "step": "Onboarding 4/7",
+      "step": "Step 4 of 7",
       "title": "When was the last time it felt genuinely good?",
       "hint": "One occasion. A couple of lines is enough to tell what suits you.",
       "placeholder": "Last summer, on the roof with my brother until sunrise…",
@@ -508,7 +512,7 @@
       "skip": "Skip"
     },
     "postponed": {
-      "step": "Onboarding 5/7",
+      "step": "Step 5 of 7",
       "title": "What have you wanted for ages but never done?",
       "hint": "The thing that rolls over year after year. We'll save it as a wish.",
       "placeholder": "Learn to swim. Go to Georgia. Ask her out.",
@@ -516,7 +520,7 @@
       "skip": "Skip"
     },
     "rhythm": {
-      "step": "Onboarding 6/7",
+      "step": "Step 6 of 7",
       "title": "What gets in the way most often?",
       "hint": "Knowing the reason, we suggest a way around it instead of nagging.",
       "barrierNO_TIME": "Not enough time",
@@ -531,10 +535,6 @@
       "windowWEEKEND_EVENING": "Weekend evening",
       "next": "Next →",
       "skip": "Skip"
-    },
-    "currency": {
-      "RSD": "RSD",
-      "AMD": "AMD"
     }
   },
   "memory": {
@@ -629,7 +629,8 @@
     "flagChosen": "CHOSEN {count}",
     "tickets": "tickets ↗",
     "restore": "Restore",
-    "archive": "Take down"
+    "archive": "Take down",
+    "currencyAuto": "by city"
   },
   "moments": {
     "rs": {
@@ -753,7 +754,7 @@
     "what": "What",
     "whatPlaceholder": "A picnic",
     "where": "Where",
-    "wherePlaceholder": "Košutnjak, by the fountain",
+    "wherePlaceholder": "In the park, by the fountain",
     "bring": "Who brings what, one per line",
     "defaultItems": "Blanket\nFood\nWine\nSpeaker and bad taste",
     "create": "Gather people",
@@ -766,5 +767,14 @@
     "free": "free",
     "share": "Send to a chat",
     "shareText": "Let’s do it: {title}. Pick what you’ll bring"
+  },
+  "money": {
+    "free": "free",
+    "RSD": "RSD",
+    "AMD": "AMD",
+    "EUR": "€",
+    "USD": "$",
+    "RUB": "₽",
+    "GEL": "GEL"
   }
 }

@@ -32,10 +32,11 @@ function heuristic(text: string): StructuredWish {
   return { category, budget: null, timing: "SOMEDAY" };
 }
 
-export async function structureWish(text: string): Promise<StructuredWish> {
+/** `currency` — в чём модель называет бюджет: валюта человека. */
+export async function structureWish(text: string, currency: string): Promise<StructuredWish> {
   return (
-    (await structureWishWithGemini(text)) ??
-    (await structureWishWithClaude(text)) ??
+    (await structureWishWithGemini(text, currency)) ??
+    (await structureWishWithClaude(text, currency)) ??
     heuristic(text)
   );
 }

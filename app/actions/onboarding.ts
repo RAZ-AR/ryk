@@ -5,7 +5,7 @@ import type { FreeWindow, LifeBarrier, LifeCategory, SocialMode } from "@/genera
 import { track } from "@/lib/analytics/track";
 import { getSession } from "@/lib/auth/session";
 import { structureWish } from "@/lib/ai/structureWish";
-import { canonicalCity } from "@/lib/cities";
+import { canonicalCity, findCity } from "@/lib/cities";
 import { sanitizeJoyTraits, traitsFromText } from "@/lib/engine/joyTraits";
 import { prisma } from "@/lib/prisma";
 import { normalizeDisplayName } from "@/lib/user/displayName";
@@ -82,6 +82,9 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
     typeof input.budgetMax === "number" && input.budgetMax > 0 ? Math.round(input.budgetMax) : null;
   // Знакомый город — каноническим именем, как в каталоге; незнакомый — как ввели.
   const city = canonicalCity(input.city, 120);
+  // Валюта не хранится: она по городу (lib/money.ts), онбординг показывал суммы в ней же.
+  const known = findCity(city);
+  const ownCurrency = known?.country.currency ?? "EUR";
 
   const mainBarrier =
     input.mainBarrier && BARRIERS.includes(input.mainBarrier) ? input.mainBarrier : null;
@@ -136,8 +139,8 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
    * и два последовательных похода к модели удваивали это ожидание.
    */
   const [momentStructured, postponedStructured] = await Promise.all([
-    goodMoment ? structureWish(goodMoment).catch(() => null) : null,
-    postponed ? structureWish(postponed).catch(() => null) : null,
+    goodMoment ? structureWish(goodMoment, ownCurrency).catch(() => null) : null,
+    postponed ? structureWish(postponed, ownCurrency).catch(() => null) : null,
   ]);
 
   // Рассказанный хороший момент — самый честный сигнал вкуса из всего
@@ -194,6 +197,7 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Onboar
             text: postponed,
             category: postponedStructured?.category ?? null,
             budget: postponedStructured?.budget ?? null,
+            currency: postponedStructured?.budget ? ownCurrency : null,
             status: postponedStructured?.timing ?? "SOMEDAY",
           },
         });

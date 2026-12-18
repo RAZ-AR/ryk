@@ -183,11 +183,9 @@
     },
     "empty": "Aún no hay ideas que encajen esta semana.",
     "sponsored": "patrocinado",
-    "priceFree": "gratis",
     "hours": "h",
     "minutes": "min",
     "km": "km",
-    "currencyRSD": "RSD",
     "why": {
       "FELT_GOOD": "la última vez sentó bien — «{category}»",
       "LIKED_CATEGORY": "te gusta «{category}»",
@@ -196,7 +194,7 @@
       "CURATED": "elección del curador",
       "FRESH": "nuevo para ti"
     },
-    "checkinKicker": "Check-in",
+    "checkinKicker": "Cómo fue",
     "checkinTitle": "¿Cómo acabó?",
     "checkinQuestion": "{story} — ¿salió?",
     "done": "Hecho ✓",
@@ -231,7 +229,7 @@
     "saveFailed": "No se guardó. Inténtalo otra vez."
   },
   "wishes": {
-    "title": "Wishlist",
+    "title": "Lista de deseos",
     "add": "+ Añadir un deseo",
     "empty": "Aún nada. Añade tu primer deseo.",
     "addTitle": "¿Qué quieres?",
@@ -243,7 +241,6 @@
     "budgetLabel": "Presupuesto",
     "whenLabel": "Cuándo",
     "budgetUnknown": "cualquiera",
-    "budgetUnit": "RSD",
     "save": "Guardar en deseos",
     "saving": "Guardando…",
     "cancel": "Cancelar",
@@ -274,7 +271,10 @@
       "6": "sáb",
       "7": "dom"
     },
-    "gather": "Montemos algo"
+    "gather": "Montemos algo",
+    "whereLabel": "Dónde",
+    "whereAny": "en cualquier lugar",
+    "currencyLabel": "Moneda"
   },
   "categories": {
     "NATURE": "Naturaleza",
@@ -358,11 +358,15 @@
     "deleteConfirmBody": "Todas las historias, recuerdos y deseos se borrarán sin posibilidad de recuperarlos. Esto no se puede deshacer.",
     "deleteConfirmYes": "Sí, eliminar todo",
     "deleteConfirmCancel": "Cambié de idea",
-    "deleting": "Eliminando…"
+    "deleting": "Eliminando…",
+    "currencyLabel": "Moneda",
+    "currencyAuto": "según la ciudad",
+    "awayLabel": "Esta semana estoy en",
+    "awayHome": "en casa"
   },
   "onboarding": {
     "welcome": {
-      "kicker": "Life Experience Companion",
+      "kicker": "Compañero de vivencias",
       "promise": "Una historia real cada semana",
       "lead": "La vida no debería esperar al tiempo libre.",
       "sub": "Cada semana Ryk te ayuda a vivir una experiencia — no una tarea, sino una historia.",
@@ -370,7 +374,7 @@
       "skip": "Ya tengo un perfil"
     },
     "place": {
-      "step": "Onboarding 1/7",
+      "step": "Paso 1 de 7",
       "title": "¿Dónde estás ahora?",
       "hint": "Para proponerte lo que tienes a mano: eventos, clima y festivos de tu ciudad.",
       "detected": "parece que estás aquí",
@@ -395,7 +399,7 @@
       "skip": "Omitir"
     },
     "categories": {
-      "step": "Onboarding 2/7",
+      "step": "Paso 2 de 7",
       "time": "≈ 6 min",
       "title": "¿Qué te hace sentir vivo?",
       "hint": "Elige todo lo que resuene — solo toca.",
@@ -405,7 +409,7 @@
       "next": "Siguiente →"
     },
     "swipe": {
-      "step": "Onboarding 3/7",
+      "step": "Paso 3 de 7",
       "counter": "Idea {current}/{total}",
       "title": "¿Irías?",
       "no": "No es lo mío",
@@ -477,7 +481,7 @@
       }
     },
     "params": {
-      "step": "Onboarding 7/7",
+      "step": "Paso 7 de 7",
       "title": "Los límites de tu semana",
       "budgetLabel": "Presupuesto por historia",
       "budgetLow": "hasta {amount}",
@@ -500,7 +504,7 @@
       "error": "No se pudo guardar. Revisa la conexión e inténtalo de nuevo — todo lo que escribiste sigue aquí."
     },
     "moment": {
-      "step": "Onboarding 4/7",
+      "step": "Paso 4 de 7",
       "title": "¿Cuándo fue la última vez que estuviste de verdad bien?",
       "hint": "Un momento. Un par de líneas bastan para saber qué te va.",
       "placeholder": "El verano pasado, en la azotea con mi hermano hasta el amanecer…",
@@ -508,7 +512,7 @@
       "skip": "Omitir"
     },
     "postponed": {
-      "step": "Onboarding 5/7",
+      "step": "Paso 5 de 7",
       "title": "¿Qué quieres hace tiempo y nunca haces?",
       "hint": "Eso que se pospone año tras año. Lo guardamos como deseo.",
       "placeholder": "Aprender a nadar. Ir a Georgia. Invitarla a salir.",
@@ -516,7 +520,7 @@
       "skip": "Omitir"
     },
     "rhythm": {
-      "step": "Onboarding 6/7",
+      "step": "Paso 6 de 7",
       "title": "¿Qué te lo impide más a menudo?",
       "hint": "Si sabemos el motivo, proponemos un rodeo en vez de insistir.",
       "barrierNO_TIME": "Falta de tiempo",
@@ -531,10 +535,6 @@
       "windowWEEKEND_EVENING": "Noche de fin de semana",
       "next": "Siguiente →",
       "skip": "Omitir"
-    },
-    "currency": {
-      "RSD": "RSD",
-      "AMD": "AMD"
     }
   },
   "memory": {
@@ -629,7 +629,8 @@
     "flagChosen": "ELEGIDA {count}",
     "tickets": "entradas ↗",
     "restore": "Recuperar",
-    "archive": "Retirar"
+    "archive": "Retirar",
+    "currencyAuto": "según la ciudad"
   },
   "moments": {
     "rs": {
@@ -753,7 +754,7 @@
     "what": "Qué",
     "whatPlaceholder": "Un picnic",
     "where": "Dónde",
-    "wherePlaceholder": "Košutnjak, junto a la fuente",
+    "wherePlaceholder": "En el parque, junto a la fuente",
     "bring": "Quién trae qué, una por línea",
     "defaultItems": "Manta\nComida\nVino\nAltavoz y mal gusto",
     "create": "Juntar gente",
@@ -766,5 +767,14 @@
     "free": "libre",
     "share": "Enviar a un chat",
     "shareText": "Montemos algo: {title}. Elige qué traes"
+  },
+  "money": {
+    "free": "gratis",
+    "RSD": "RSD",
+    "AMD": "AMD",
+    "EUR": "€",
+    "USD": "$",
+    "RUB": "₽",
+    "GEL": "GEL"
   }
 }

@@ -1,10 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import {
-  normalizeWish,
-  WISH_SCHEMA,
-  WISH_SYSTEM_PROMPT,
-  type StructuredWish,
-} from "@/lib/ai/types";
+import { normalizeWish, WISH_SCHEMA, wishSystemPrompt, type StructuredWish } from "@/lib/ai/types";
 
 /*
  * Провайдер Google Gemini — бесплатный tier, structured outputs.
@@ -15,7 +10,10 @@ import {
 
 const MODEL = "gemini-3.6-flash";
 
-export async function structureWishWithGemini(text: string): Promise<StructuredWish | null> {
+export async function structureWishWithGemini(
+  text: string,
+  currency: string,
+): Promise<StructuredWish | null> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
@@ -24,7 +22,7 @@ export async function structureWishWithGemini(text: string): Promise<StructuredW
 
     const interaction = await ai.interactions.create({
       model: MODEL,
-      input: `${WISH_SYSTEM_PROMPT}\n\nЖелание пользователя: ${text}`,
+      input: `${wishSystemPrompt(currency)}\n\nЖелание пользователя: ${text}`,
       response_format: {
         type: "text",
         mime_type: "application/json",

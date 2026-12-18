@@ -1,10 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import {
-  normalizeWish,
-  WISH_SCHEMA,
-  WISH_SYSTEM_PROMPT,
-  type StructuredWish,
-} from "@/lib/ai/types";
+import { normalizeWish, WISH_SCHEMA, wishSystemPrompt, type StructuredWish } from "@/lib/ai/types";
 
 /*
  * Провайдер Anthropic Claude — включается, если задан ANTHROPIC_API_KEY.
@@ -15,7 +10,10 @@ import {
 
 const MODEL = "claude-opus-4-8";
 
-export async function structureWishWithClaude(text: string): Promise<StructuredWish | null> {
+export async function structureWishWithClaude(
+  text: string,
+  currency: string,
+): Promise<StructuredWish | null> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return null;
 
@@ -25,7 +23,7 @@ export async function structureWishWithClaude(text: string): Promise<StructuredW
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 256,
-      system: WISH_SYSTEM_PROMPT,
+      system: wishSystemPrompt(currency),
       output_config: { format: { type: "json_schema", schema: WISH_SCHEMA } },
       messages: [{ role: "user", content: text }],
     });

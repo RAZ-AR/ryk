@@ -1,5 +1,6 @@
 import type { Locale, OnboardingState } from "@/generated/prisma/enums";
 import { parseJoyTraits } from "@/lib/engine/joyTraits";
+import { currentCity } from "@/lib/money";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "./session";
 
@@ -9,6 +10,8 @@ export type CurrentUser = {
   locale: Locale;
   onboardingState: OnboardingState;
   city: string | null;
+  /** Где человек сейчас: город недели, если он в отъезде, иначе домашний. */
+  here: string | null;
   /** Как обращаться: выбранное человеком имя, иначе имя из Telegram. */
   name: string | null;
   /** Маленькие радости «про меня» — уже проверенный список черт. */
@@ -31,6 +34,9 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       locale: true,
       onboardingState: true,
       city: true,
+      currency: true,
+      awayCity: true,
+      awayUntil: true,
       firstName: true,
       displayName: true,
       joyTraits: true,
@@ -40,6 +46,11 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
   // Json из БД разворачиваем здесь: дальше никому не нужно знать форму
   // хранения, а битое значение не должно доехать до подбора радости.
-  const { firstName, displayName, joyTraits, ...rest } = user;
-  return { ...rest, name: displayName ?? firstName, joyTraits: parseJoyTraits(joyTraits) };
+  const { firstName, displayName, joyTraits, currency, awayCity, awayUntil, ...rest } = user;
+  return {
+    ...rest,
+    here: currentCity({ city: rest.city, currency, awayCity, awayUntil }),
+    name: displayName ?? firstName,
+    joyTraits: parseJoyTraits(joyTraits),
+  };
 }

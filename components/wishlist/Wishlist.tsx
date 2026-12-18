@@ -2,7 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { formatNumber } from "@/lib/i18n/locale";
+import { DEFAULT_LOCALE, isAppLocale } from "@/lib/i18n/locale";
+import { localizeCity } from "@/lib/i18n/city";
+import { CITIES } from "@/lib/cities";
+import { CURRENCIES, convert, roundNice } from "@/lib/money";
+import { Select } from "@/components/Select";
+import { useMoney } from "@/components/money/usePrice";
+import { printHash } from "@/lib/ui/print";
 import { addWish, analyzeWish, realizeWish } from "@/app/actions/wishes";
 import type { LifeCategory, WishStatus } from "@/generated/prisma/enums";
 import type { StructuredWish } from "@/lib/ai/structureWish";
@@ -18,6 +24,10 @@ export type WishView = {
   text: string;
   category: LifeCategory | null;
   budget: number | null;
+  /** Валюта бюджета; null у старых желаний — динары. */
+  currency: string | null;
+  /** Где хочется прожить; null — где угодно. */
+  city: string | null;
   status: WishStatus;
   /** Стало историей этой недели — тогда «сделано» идёт через чек-ин. */
   isWeekStory: boolean;
@@ -41,6 +51,8 @@ export function Wishlist({
   const tCat = useTranslations("categories");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
   const locale = useLocale();
+  const appLocale = isAppLocale(locale) ? locale : DEFAULT_LOCALE;
+  const money = useMoney();
 
   const [mode, setMode] = useState<"list" | "add">("list");
   /** Открытая шторка «Когда» — id желания. */
@@ -50,6 +62,8 @@ export function Wishlist({
   const [realizing, startRealize] = useTransition();
   const [text, setText] = useState("");
   const [structured, setStructured] = useState<StructuredWish | null>(null);
+  const [wishCurrency, setWishCurrency] = useState<string>(money.display);
+  const [wishCity, setWishCity] = useState("");
   const [analyzing, startAnalyze] = useTransition();
   const [saving, startSave] = useTransition();
 
@@ -67,8 +81,9 @@ export function Wishlist({
     return `${t(`weekday.${weekday}`)} · ${d.getUTCDate()}`;
   };
 
-  const budgetLabel = (budget: number | null) =>
-    budget ? `${formatNumber(budget, locale)} ${t("budgetUnit")}` : t("budgetUnknown");
+  // Бюджет желания — число человека: показываем его как есть, а рядом «≈» в валюте показа.
+  const budgetLabel = (budget: number | null, currency: string | null) =>
+    budget ? money.price(budget, currency ?? "RSD", true) : t("budgetUnknown");
 
   /*
    * «Случилось». Отрыв корешка играется до запроса, а не после: ждать
@@ -95,13 +110,20 @@ export function Wishlist({
   const runAnalyze = () =>
     startAnalyze(async () => {
       const res = await analyzeWish(text);
-      if (res.ok) setStructured(res.structured);
+      if (res.ok) {
+        setStructured(res.structured);
+        setWishCurrency(res.currency);
+        setWishCity("");
+      }
     });
 
   const runSave = () =>
     startSave(async () => {
       if (!structured) return;
-      const res = await addWish(text, structured);
+      const res = await addWish(text, structured, {
+        currency: wishCurrency,
+        cityId: wishCity || null,
+      });
       if (res.ok) resetAdd();
     });
 
@@ -133,7 +155,45 @@ export function Wishlist({
               </div>
               <div className={styles.understoodRow}>
                 <SvcLabel tone="muted">{t("budgetLabel")}</SvcLabel>
-                <span className={styles.value}>{budgetLabel(structured.budget)}</span>
+                <span className={styles.value}>{budgetLabel(structured.budget, wishCurrency)}</span>
+              </div>
+              <div className={styles.understoodRow}>
+                <SvcLabel tone="muted">{t("currencyLabel")}</SvcLabel>
+                <Select
+                  className={styles.inlineSelect}
+                  value={wishCurrency}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    // Сумма та же по смыслу — пересчитываем, а не переименовываем.
+                    setStructured((s) =>
+                      s && s.budget
+                        ? { ...s, budget: roundNice(convert(s.budget, wishCurrency, next)) }
+                        : s,
+                    );
+                    setWishCurrency(next);
+                  }}
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div className={styles.understoodRow}>
+                <SvcLabel tone="muted">{t("whereLabel")}</SvcLabel>
+                <Select
+                  className={styles.inlineSelect}
+                  value={wishCity}
+                  onChange={(e) => setWishCity(e.target.value)}
+                >
+                  <option value="">{t("whereAny")}</option>
+                  {CITIES.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.names[appLocale]}
+                    </option>
+                  ))}
+                </Select>
               </div>
               <div className={styles.understoodRow}>
                 <SvcLabel tone="muted">{t("whenLabel")}</SvcLabel>
@@ -191,6 +251,7 @@ export function Wishlist({
             return (
               <div
                 key={w.id}
+                data-tint={printHash(w.text) % 4}
                 className={[
                   styles.row,
                   done && styles.rowDone,
@@ -229,7 +290,8 @@ export function Wishlist({
                 <div className={styles.rowMeta}>
                   <span className={styles.meta}>
                     {w.category ? tCat(w.category) : "—"}
-                    {w.budget ? ` · ${budgetLabel(w.budget)}` : ""}
+                    {w.budget ? ` · ${budgetLabel(w.budget, w.currency)}` : ""}
+                    {w.city ? ` · ${localizeCity(w.city, locale)}` : ""}
                   </span>
 
                   {done ? (

@@ -40,7 +40,8 @@ describe("buildInviteCard", () => {
     const text = card("companion").messageText;
 
     expect(text).toContain("Ада Циганлија");
-    expect(text).toContain("2200 RSD");
+    // Как на экране: разряды и подпись валюты на языке открытки.
+    expect(text).toContain("2\u00a0200 дин");
   });
 
   it("представляется ботом и называет пригласившего с юзернеймом", () => {

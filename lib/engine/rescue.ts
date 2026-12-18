@@ -1,5 +1,8 @@
 import type { BarrierType, LifeCategory } from "@/generated/prisma/enums";
+import { availableHere } from "@/lib/engine/availability";
+import { liveExperienceWhere } from "@/lib/engine/liveExperiences";
 import { localizeExperience } from "@/lib/i18n/experience";
+import { currentCity, seasonHere } from "@/lib/money";
 import { DEFAULT_LOCALE } from "@/lib/i18n/locale";
 import { prisma } from "@/lib/prisma";
 
@@ -39,8 +42,18 @@ export async function getRescueOptions(input: {
 }): Promise<RescueOption[]> {
   const { barrier, currentExperienceId, currentPrice, currentDurationMin, currentCategory } = input;
 
-  const all = await prisma.experience.findMany({ take: 50 });
-  const pool = all.filter((e) => e.id !== currentExperienceId);
+  // Спасение — тоже из того, что можно прожить здесь и сейчас: живое,
+  // своего города и своего сезона (раньше брались любые 50 записей).
+  const [all, user] = await Promise.all([
+    prisma.experience.findMany({ where: liveExperienceWhere(), take: 500 }),
+    prisma.user.findUnique({
+      where: { id: input.userId },
+      select: { city: true, currency: true, awayCity: true, awayUntil: true },
+    }),
+  ]);
+  const here = user ? currentCity(user) : null;
+  const season = seasonHere(here);
+  const pool = all.filter((e) => e.id !== currentExperienceId && availableHere(e, here, season));
 
   const scored = pool
     .map((e) => {

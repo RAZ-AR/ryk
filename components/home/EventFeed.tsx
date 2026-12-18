@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useCardContextText } from "@/components/home/useCardContextText";
 import { formatNumber } from "@/lib/i18n/locale";
+import { useMoney } from "@/components/money/usePrice";
 import type { DeckCard } from "@/lib/engine/discover";
 import { EmptyMark } from "@/components/EmptyMark";
 import { ExperienceVisual } from "@/components/ExperiencePattern";
@@ -35,6 +36,7 @@ export function EventFeed({
   const tKind = useTranslations("kinds");
   const tWeek = useTranslations("week");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
+  const { price: priceLabel } = useMoney();
   const locale = useLocale();
 
   if (deck.length === 0) {
@@ -45,13 +47,6 @@ export function EventFeed({
       </div>
     );
   }
-
-  const priceLabel = (price: number | null, currency: string) => {
-    if (price == null) return "";
-    if (price === 0) return tWeek("priceFree");
-    const unit = currency === "RSD" ? tWeek("currencyRSD") : currency;
-    return `${formatNumber(price, locale)} ${unit}`;
-  };
 
   const durationLabel = (min: number | null) =>
     min == null
@@ -72,7 +67,7 @@ export function EventFeed({
               ) : undefined
             }
             metaLeft={durationLabel(card.durationMin)}
-            metaRight={priceLabel(card.price, card.currency)}
+            metaRight={priceLabel(card.price, card.currency, card.kind === "EVENT")}
             // Тип, а не категория: категория и так стоит на корешке,
             // а «вызов себе» против «события» — это разные обещания.
             metaRightSub={tKind(card.kind)}

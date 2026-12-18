@@ -27,6 +27,8 @@ export type CatalogItem = {
   durationMin?: number;
   /** RSD. 0 — бесплатно. Не указано — зависит от того, как сделаешь. */
   price?: number;
+  /** Когда это возможно. Не указано — круглый год. */
+  seasons?: ("spring" | "summer" | "autumn" | "winter")[];
   /** Только для EVENT: остальное не привязано к городу и живёт везде. */
   city?: string;
   location?: string;
@@ -38,6 +40,7 @@ export type CatalogItem = {
 const EVENTS: CatalogItem[] = [
   {
     slug: "bg-ada-sunrise-kayak",
+    seasons: ["spring", "summer", "autumn"],
     kind: "EVENT",
     category: "NATURE",
     title: "Каякинг на Аде на рассвете",
@@ -98,6 +101,7 @@ const EVENTS: CatalogItem[] = [
   },
   {
     slug: "bg-skydive-tandem",
+    seasons: ["spring", "summer", "autumn"],
     kind: "EVENT",
     category: "CHALLENGE",
     title: "Прыжок с парашютом в тандеме",
@@ -146,6 +150,7 @@ const EVENTS: CatalogItem[] = [
   },
   {
     slug: "ns-danube-cycling",
+    seasons: ["spring", "summer", "autumn"],
     kind: "EVENT",
     category: "MOVEMENT",
     title: "Велодень вдоль Дуная",
@@ -170,6 +175,7 @@ const EVENTS: CatalogItem[] = [
   },
   {
     slug: "ns-fruska-gora-hike",
+    seasons: ["spring", "summer", "autumn"],
     kind: "EVENT",
     category: "NATURE",
     title: "Пеший день на Фрушка-Горе",
@@ -218,6 +224,7 @@ const EVENTS: CatalogItem[] = [
   },
   {
     slug: "bg-open-air-cinema",
+    seasons: ["summer"],
     kind: "EVENT",
     category: "CULTURE",
     title: "Кино под открытым небом",
@@ -352,6 +359,7 @@ const CHALLENGES: CatalogItem[] = [
   },
   {
     slug: "ch-solo-overnight",
+    seasons: ["spring", "summer", "autumn"],
     kind: "CHALLENGE",
     category: "NATURE",
     title: "Ночёвка на природе в одиночку",
@@ -379,6 +387,7 @@ const CHALLENGES: CatalogItem[] = [
   },
   {
     slug: "ch-hitchhike",
+    seasons: ["spring", "summer", "autumn"],
     kind: "CHALLENGE",
     category: "DISCOVERY",
     title: "Проехать часть пути автостопом",
@@ -415,6 +424,7 @@ const CHALLENGES: CatalogItem[] = [
   },
   {
     slug: "ch-fifty-km",
+    seasons: ["spring", "summer", "autumn"],
     kind: "CHALLENGE",
     category: "MOVEMENT",
     title: "Проехать пятьдесят километров на велосипеде",
@@ -442,6 +452,7 @@ const CHALLENGES: CatalogItem[] = [
   },
   {
     slug: "ch-paraglide",
+    seasons: ["spring", "summer", "autumn"],
     kind: "CHALLENGE",
     category: "CHALLENGE",
     title: "Полетать на параплане с инструктором",
@@ -487,6 +498,7 @@ const CHALLENGES: CatalogItem[] = [
   },
   {
     slug: "ch-clean-favorite-place",
+    seasons: ["spring", "summer", "autumn"],
     kind: "CHALLENGE",
     category: "CONTRIBUTION",
     title: "Убрать мусор в месте, которое любишь",
@@ -717,6 +729,7 @@ const RITUALS: CatalogItem[] = [
   },
   {
     slug: "ri-plant-something",
+    seasons: ["spring", "summer", "autumn"],
     kind: "RITUAL",
     category: "NATURE",
     title: "Посадить что-нибудь",

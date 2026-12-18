@@ -82,6 +82,7 @@
 
 /* --- Commitment --- */
 .commitTitle {
+  font-family: var(--ryk-font-display);
   font-size: 33px;
   line-height: 1.2;
   letter-spacing: -1px;
@@ -143,6 +144,7 @@
   color: var(--ryk-ink);
   padding: 10px 14px;
   min-height: 44px;
+  border-radius: var(--ryk-radius-field);
   cursor: pointer;
 }
 
@@ -217,6 +219,7 @@
 
 /* --- Rescue --- */
 .rescueTitle {
+  font-family: var(--ryk-font-display);
   font-size: 32px;
   line-height: 1.2;
   letter-spacing: -1px;
@@ -278,6 +281,7 @@
 
 /* --- Deferred --- */
 .deferredTitle {
+  font-family: var(--ryk-font-display);
   font-size: 33px;
   line-height: 1.2;
   letter-spacing: -1px;

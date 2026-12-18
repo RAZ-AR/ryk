@@ -18,6 +18,8 @@ import {
   type ProfileView,
 } from "@/components/profile/ProfileSheet";
 import { WeekSection } from "@/components/week/WeekSection";
+import { CurrencyProvider } from "@/components/money/usePrice";
+import type { Currency } from "@/lib/money";
 import { Wishlist, type WishView } from "@/components/wishlist/Wishlist";
 import type { DeckCard } from "@/lib/engine/discover";
 import type { Today } from "@/lib/engine/today";
@@ -51,6 +53,7 @@ export function AppShell({
   canAttachPhoto,
   locale,
   city,
+  currency,
 }: {
   wishes: WishView[];
   weekly: WeeklyView;
@@ -66,8 +69,10 @@ export function AppShell({
   canAttachPhoto: boolean;
   /** Язык текущего рендера — из cookie, а не из профиля. */
   locale: string;
-  /** Город на языке интерфейса; сырое значение живёт в profile.city. */
+  /** Где человек сейчас (на неделе в отъезде — город поездки), на языке интерфейса. */
   city: string | null;
+  /** В какой валюте показывать цены (lib/money.ts). */
+  currency: Currency;
 }) {
   const nav = useTranslations("nav");
   const app = useTranslations("app");
@@ -107,83 +112,93 @@ export function AppShell({
   };
 
   return (
-    <div className={styles.shell}>
-      <div className={styles.content}>
-        {section === "now" ? (
-          <HomeSection
-            today={today}
-            upcoming={upcoming}
-            weekly={weekly}
-            deck={deck}
-            onOpenWeek={() => setWeekOpen(true)}
-            onOpenDeck={() => setDeckOpen(true)}
+    <CurrencyProvider value={currency}>
+      <div className={styles.shell}>
+        <div className={styles.content}>
+          {section === "now" ? (
+            <HomeSection
+              today={today}
+              upcoming={upcoming}
+              weekly={weekly}
+              deck={deck}
+              onOpenWeek={() => setWeekOpen(true)}
+              onOpenDeck={() => setDeckOpen(true)}
+            />
+          ) : section === "wish" ? (
+            <Wishlist
+              wishes={wishes}
+              onOpenWeek={() => setWeekOpen(true)}
+              onGather={() => setGathering("new")}
+            />
+          ) : section === "radio" ? (
+            <RadioSection onLive={() => setSection("now")} />
+          ) : (
+            <MemorySection memories={memories} year={year} canAttachPhoto={canAttachPhoto} />
+          )}
+        </div>
+        <Dock
+          active={section}
+          onNavigate={setSection}
+          labels={labels}
+          // Имя навигации, а не состояние недели: скринридер читает его вместо
+          // «Week active», которое сюда попало по недосмотру и ничего не значило.
+          ariaLabel={nav("aria")}
+        />
+        <AppHeader
+          label={app("home")}
+          city={city}
+          hasBadge={invites.length > 0}
+          locale={isAppLocale(locale) ? locale : DEFAULT_LOCALE}
+          onHome={() => setSection("now")}
+        />
+        <ProfileEntry label={tProfile("entry")} onClick={() => setProfileOpen(true)} />
+        <InviteBadge
+          count={invites.length}
+          label={tInvites("badge")}
+          onClick={() => setInvitesOpen(true)}
+        />
+
+        <InviteClaimer onClaimed={openInvites} />
+
+        {profileOpen && (
+          <ProfileSheet
+            profile={profile}
+            preferences={preferences}
+            onClose={() => setProfileOpen(false)}
           />
-        ) : section === "wish" ? (
-          <Wishlist
-            wishes={wishes}
-            onOpenWeek={() => setWeekOpen(true)}
-            onGather={() => setGathering("new")}
+        )}
+        {invitesOpen && <InviteSheet invites={invites} onClose={() => setInvitesOpen(false)} />}
+        {gathering && (
+          <GatheringSheet
+            id={gathering === "new" ? null : gathering}
+            onClose={() => setGathering(null)}
           />
-        ) : section === "radio" ? (
-          <RadioSection onLive={() => setSection("now")} />
-        ) : (
-          <MemorySection memories={memories} year={year} canAttachPhoto={canAttachPhoto} />
+        )}
+        {weekOpen && (
+          <div className={styles.overlay}>
+            <button
+              type="button"
+              className={styles.overlayClose}
+              onClick={() => setWeekOpen(false)}
+            >
+              {app("back")}
+            </button>
+            <WeekSection view={weekly} home={profile.city} away={profile.awayCity} />
+          </div>
+        )}
+        {deckOpen && (
+          <div className={styles.overlay}>
+            <button
+              type="button"
+              className={styles.overlayClose}
+              onClick={() => setDeckOpen(false)}
+            >
+              {app("back")}
+            </button>
+            <DiscoverSection deck={deck} />
+          </div>
         )}
       </div>
-      <Dock
-        active={section}
-        onNavigate={setSection}
-        labels={labels}
-        // Имя навигации, а не состояние недели: скринридер читает его вместо
-        // «Week active», которое сюда попало по недосмотру и ничего не значило.
-        ariaLabel={nav("aria")}
-      />
-      <AppHeader
-        label={app("home")}
-        city={city}
-        hasBadge={invites.length > 0}
-        locale={isAppLocale(locale) ? locale : DEFAULT_LOCALE}
-        onHome={() => setSection("now")}
-      />
-      <ProfileEntry label={tProfile("entry")} onClick={() => setProfileOpen(true)} />
-      <InviteBadge
-        count={invites.length}
-        label={tInvites("badge")}
-        onClick={() => setInvitesOpen(true)}
-      />
-
-      <InviteClaimer onClaimed={openInvites} />
-
-      {profileOpen && (
-        <ProfileSheet
-          profile={profile}
-          preferences={preferences}
-          onClose={() => setProfileOpen(false)}
-        />
-      )}
-      {invitesOpen && <InviteSheet invites={invites} onClose={() => setInvitesOpen(false)} />}
-      {gathering && (
-        <GatheringSheet
-          id={gathering === "new" ? null : gathering}
-          onClose={() => setGathering(null)}
-        />
-      )}
-      {weekOpen && (
-        <div className={styles.overlay}>
-          <button type="button" className={styles.overlayClose} onClick={() => setWeekOpen(false)}>
-            {app("back")}
-          </button>
-          <WeekSection view={weekly} />
-        </div>
-      )}
-      {deckOpen && (
-        <div className={styles.overlay}>
-          <button type="button" className={styles.overlayClose} onClick={() => setDeckOpen(false)}>
-            {app("back")}
-          </button>
-          <DiscoverSection deck={deck} />
-        </div>
-      )}
-    </div>
+    </CurrencyProvider>
   );
 }

@@ -20,10 +20,12 @@ import {
   ONBOARDING_CATEGORIES,
   ONBOARDING_PROBES,
   ONBOARDING_WINDOWS,
+  inCurrency,
 } from "./constants";
 import { PrintArt } from "@/components/PrintArt";
 import styles from "./OnboardingFlow.module.css";
-import { CITIES, findCity, nearestCity, type CurrencyCode } from "@/lib/cities";
+import { CITIES, findCity, nearestCity } from "@/lib/cities";
+import type { Currency } from "@/lib/money";
 import { DEFAULT_LOCALE, isAppLocale } from "@/lib/i18n/locale";
 import { requestLocation } from "@/lib/telegram/location";
 import { haptic } from "@/lib/telegram/webApp";
@@ -67,7 +69,7 @@ export function OnboardingFlow({
   const rawLocale = useLocale();
   const locale = isAppLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const tPlace = useTranslations("onboarding.place");
-  const tCurrency = useTranslations("onboarding.currency");
+  const tMoney = useTranslations("money");
   const tWelcome = useTranslations("onboarding.welcome");
   const tInspire = useTranslations("onboarding.inspire");
   const tJoy = useTranslations("joy");
@@ -109,12 +111,12 @@ export function OnboardingFlow({
 
   /*
    * Валюта — по городу: цены идей и бюджет человеку в Ереване в драмах.
-   * Незнакомый город — динары, как было: каталог пока сербский.
+   * Незнакомый город — евро, как во всём приложении (lib/money.ts).
    */
   const knownCity = otherCity ? null : findCity(city);
-  const currency: CurrencyCode = knownCity?.country.currency ?? "RSD";
+  const currency: Currency = knownCity?.country.currency ?? "EUR";
   const money = (amount: number) =>
-    `${new Intl.NumberFormat(locale).format(amount)} ${tCurrency(currency)}`;
+    `${new Intl.NumberFormat(locale).format(amount)} ${tMoney(currency)}`;
   const placeChosen = otherCity ? city.trim().length >= 2 : knownCity != null;
 
   const pickCity = (name: string) => {
@@ -243,7 +245,10 @@ export function OnboardingFlow({
       const res = await completeOnboarding({
         categories: [...selected],
         swipes,
-        budgetMax: budgetKey && budgetKey !== "any" ? ONBOARDING_BUDGET[currency][budgetKey] : null,
+        budgetMax:
+          budgetKey && budgetKey !== "any"
+            ? inCurrency(ONBOARDING_BUDGET[budgetKey], currency)
+            : null,
         socialMode: socialKey ? SOCIAL_VALUE[socialKey] : null,
         noveltyRatio: NOVELTY_VALUE[noveltyKey],
         city: placeChosen ? city.trim() : null,
@@ -584,8 +589,10 @@ export function OnboardingFlow({
               {tIdeas(`${probe.id}.note`)}
               <br />
               <b>
-                {probe.price[currency] === 0 ? tSwipe("free") : money(probe.price[currency])} ·{" "}
-                {tIdeas(`${probe.id}.meta`)}
+                {inCurrency(probe.price, currency) === 0
+                  ? tSwipe("free")
+                  : money(inCurrency(probe.price, currency))}{" "}
+                · {tIdeas(`${probe.id}.meta`)}
               </b>
             </Ticket>
           </div>
@@ -804,7 +811,7 @@ export function OnboardingFlow({
                   {k === "any"
                     ? tParams("budgetAny")
                     : tParams(k === "low" ? "budgetLow" : "budgetMid", {
-                        amount: money(ONBOARDING_BUDGET[currency][k]),
+                        amount: money(inCurrency(ONBOARDING_BUDGET[k], currency)),
                       })}
                 </Chip>
               ))}

@@ -204,6 +204,11 @@ model User {
 
   locale          Locale          @default(RU)
   city            String?
+  /// Валюта бюджета и цен; null — по городу (lib/money.ts).
+  currency        String?
+  /// «Эта неделя в другом городе»: лента, погода и цены — оттуда, до awayUntil.
+  awayCity        String?
+  awayUntil       DateTime?
   radiusKm        Int             @default(30)
   timezone        String          @default("Europe/Belgrade")
   onboardingState OnboardingState @default(NOT_STARTED)
@@ -278,6 +283,10 @@ model Wish {
   text       String
   category   LifeCategory?
   budget     Int?
+  /// Валюта бюджета желания; null у старых записей — динары.
+  currency   String?
+  /// Где хочется прожить; null — где угодно.
+  city       String?
   season     String?
   socialMode SocialMode?
   status     WishStatus    @default(SOMEDAY)
@@ -310,6 +319,9 @@ model Experience {
   distanceKm  Float?
   startTime   DateTime?
   durationMin Int?
+
+  /// Когда это возможно: spring/summer/autumn/winter; пусто — круглый год.
+  seasons String[] @default([])
 
   price    Int?
   currency String @default("RSD")

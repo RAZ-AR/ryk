@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCardContextText } from "@/components/home/useCardContextText";
 import { formatNumber } from "@/lib/i18n/locale";
+import { useMoney } from "@/components/money/usePrice";
 import type { DeckCard } from "@/lib/engine/discover";
 import { ExperienceVisual } from "@/components/ExperiencePattern";
 import { HandNote } from "@/components/HandNote";
@@ -26,6 +27,7 @@ export function DiscoverSection({ deck }: { deck: DeckCard[] }) {
   const tKind = useTranslations("kinds");
   const tWeek = useTranslations("week");
   // Разделитель разрядов свой у каждого языка: 2 200 / 2,200 / 2.200.
+  const { price: priceLabel } = useMoney();
   const locale = useLocale();
   /*
    * Ответ — без ожидания сервера, по id, а не по номеру позиции
@@ -38,13 +40,6 @@ export function DiscoverSection({ deck }: { deck: DeckCard[] }) {
 
   const decide = (direction: SwipeDirection) => {
     if (card) react(card, direction === "right");
-  };
-
-  const priceLabel = (price: number | null, currency: string) => {
-    if (price == null) return "";
-    if (price === 0) return tWeek("priceFree");
-    const unit = currency === "RSD" ? tWeek("currencyRSD") : currency;
-    return `${formatNumber(price, locale)} ${unit}`;
   };
 
   const durationLabel = (min: number | null) =>
@@ -84,7 +79,7 @@ export function DiscoverSection({ deck }: { deck: DeckCard[] }) {
                   ) : undefined
                 }
                 metaLeft={durationLabel(card.durationMin)}
-                metaRight={priceLabel(card.price, card.currency)}
+                metaRight={priceLabel(card.price, card.currency, card.kind === "EVENT")}
                 metaRightSub={tKind(card.kind)}
                 title={card.title}
                 badge={ctx.when(card.when)}
